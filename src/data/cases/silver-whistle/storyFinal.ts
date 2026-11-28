@@ -70,6 +70,97 @@ export const FINAL_SCENES: FinalSceneDefinition[] = [
   },
 ];
 
+export interface FinalInteractableDefinition {
+  id: string;
+  scene: string;
+  title: string;
+  evidenceId: EvidenceId;
+  description: string;
+  observations: string[];
+  interaction?: 'observe' | 'test-whistle' | 'select-receipts' | 'safe-open';
+  requires?: EvidenceId[];
+}
+
+/**
+ * Planned investigation points for the rooms that still need art. Runtime
+ * wiring can reuse these definitions as-is; E06-E10 already live in
+ * interactables.ts for the playable Lydia room.
+ */
+export const FINAL_INTERACTABLES: FinalInteractableDefinition[] = [
+  {
+    id:'irene-sealed-wall', scene:'irene-room', title:'封起的墙面', evidenceId:EVIDENCE_IDS.SEALED_WALL,
+    description:'墙纸被揭开，裂缝已经填平；地上仍放着围栏，却看不到新掉落的碎砖。',
+    observations:['这里确实修过，但“现在仍不能住”似乎有些勉强。'],
+    interaction:'observe',
+  },
+  {
+    id:'irene-repair-order', scene:'irene-room', title:'围栏下的维修单', evidenceId:EVIDENCE_IDS.REPAIR_ORDER,
+    description:'三日前签发：“墙体已加固，可恢复使用。检修间钥匙交还管家。”',
+    observations:['昨夜的搬房决定，比完工日期晚了两天。','凭维修单可从走廊公用钥匙板取得检修间备用钥匙。'],
+    interaction:'observe', requires:[EVIDENCE_IDS.SEALED_WALL],
+  },
+  {
+    id:'grayson-safe-snake', scene:'grayson-room', title:'保险箱、牛奶碟与蛇', evidenceId:EVIDENCE_IDS.SAFE_SNAKE,
+    description:'保险箱锁着，顶部有小碟牛奶；旁边的笼子里有一条蛇，斑纹与发带花纹十分相似。',
+    observations:['保险箱里的文件需要医生许可才能查看。','蛇在笼中；它的斑纹与莉迪亚发带的花纹十分相似。'],
+    interaction:'observe',
+  },
+  {
+    id:'grayson-prescription', scene:'grayson-room', title:'处方与原药', evidenceId:EVIDENCE_IDS.PRESCRIPTION,
+    description:'药架上封存的原瓶批号与处方；处方标明普通安神用途，两年前莉迪亚也用过同一类药。',
+    observations:['华生检验确认：原药确实是普通安神用途。','原药正常，异常更可能出在分装环节。'],
+    interaction:'observe',
+  },
+  {
+    id:'grayson-trust', scene:'grayson-room', title:'保险箱内的信托摘要', evidenceId:EVIDENCE_IDS.TRUST_SUMMARY,
+    description:'医生允许打开保险箱：内有律师盖章的信托摘要，以及药品封存清单。',
+    observations:['医生的生活年金不因继女结婚停止。','“婚约会使他失去大半收入”，是玛莎的话，不是遗嘱的话。'],
+    interaction:'safe-open', requires:[EVIDENCE_IDS.SAFE_SNAKE,EVIDENCE_IDS.PRESCRIPTION],
+  },
+  {
+    id:'pantry-register', scene:'pantry', title:'送药登记簿', evidenceId:EVIDENCE_IDS.MEDICINE_REGISTER,
+    description:'两年前案发当晚与昨夜均记载“22:30，玛莎分装并送药”；医生只在周初签收原瓶。',
+    observations:['两次事件共有的不只是房间，还有递进房间的东西和递送者。'],
+    interaction:'observe',
+  },
+  {
+    id:'pantry-ledger', scene:'pantry', title:'庄园账簿', evidenceId:EVIDENCE_IDS.MANOR_LEDGER,
+    description:'连续数年的维修支出重复入账，收据编号却相同；收款地址指向玛莎弟弟经营的商行。',
+    observations:['两笔相同收据可以并排核对。','账目异常只证明嫌疑，不能单独证明杀人。'],
+    interaction:'select-receipts',
+  },
+  {
+    id:'pantry-note', scene:'pantry', title:'莉迪亚未寄出的便条', evidenceId:EVIDENCE_IDS.LYDIA_NOTE,
+    description:'被撕去抬头的便条夹在旧账本封底，笔迹可与开场婚书核对。',
+    observations:['姐姐已经追到这笔账，也怀疑过送来的药。'],
+    interaction:'observe', requires:[EVIDENCE_IDS.MANOR_LEDGER],
+  },
+  {
+    id:'pantry-sealed-cup', scene:'pantry', title:'旧封存药杯', evidenceId:EVIDENCE_IDS.SEALED_CUP,
+    description:'标注案发日期的警方封存盒，杯子当年列入杂物、未作专项检验；封条完整。',
+    observations:['旧案不能只凭昨夜药物推定，必须单独核对。'],
+    interaction:'observe', requires:[EVIDENCE_IDS.LYDIA_NOTE],
+  },
+  {
+    id:'attic-whistle', scene:'attic', title:'机械银哨', evidenceId:EVIDENCE_IDS.SILVER_WHISTLE,
+    description:'旧式气囊报时器连着传声管，管口通到两间卧室上方；检修牌显示它数年前停用。',
+    observations:['按下“试鸣”，气囊发出短哨。','艾琳确认，两种声音都与案发夜相似。'],
+    interaction:'test-whistle', requires:[EVIDENCE_IDS.REPAIR_ORDER],
+  },
+  {
+    id:'attic-work-order', scene:'attic', title:'旧工单与新调时痕迹', evidenceId:EVIDENCE_IDS.MAINTENANCE_ORDER,
+    description:'两年前案件前两日的工单注明“依管家要求恢复报时，设为 23:00”；昨夜刻度同样停在十一点。',
+    observations:['工单证明旧案由谁要求恢复报时器。','新痕迹只说明近期被调整，不能确定操作者。'],
+    interaction:'observe', requires:[EVIDENCE_IDS.SILVER_WHISTLE],
+  },
+  {
+    id:'attic-basket', scene:'attic', title:'管家维修篮', evidenceId:EVIDENCE_IDS.MAINTENANCE_BASKET,
+    description:'带“玛莎”名签的篮子放在检修台下；内有与新铃绳同批编织线，断口能与假铃绳绳尾缺口拼合。',
+    observations:['这是布置现场的人留下的材料。','有人希望我们只看见一条从隔壁医生房间伸来的路，却不看每晚从房间送出来的托盘。'],
+    interaction:'observe', requires:[EVIDENCE_IDS.SILVER_WHISTLE],
+  },
+];
+
 export interface FinalDialogueLine { id:string; speaker:string; text:string; effect?:{kind:'evidence';id:EvidenceId} }
 
 export const ARRIVAL_DIALOGUE: FinalDialogueLine[] = [

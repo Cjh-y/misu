@@ -7,6 +7,7 @@ import {
   ACCUSATION_EVIDENCE_GROUPS,
   ARRIVAL_DIALOGUE,
   CASE_CLOSURE,
+  FINAL_INTERACTABLES,
   FINAL_REASONING,
   FINAL_SCENES,
   NIGHT_WATCH_PLANS,
@@ -59,6 +60,20 @@ describe('final story baseline',()=>{
  it('awards E03 when the manor-arrival dialogue completes',()=>{
   expect(ARRIVAL_DIALOGUE).toHaveLength(6);
   expect(ARRIVAL_DIALOGUE.at(-1)?.effect).toEqual({kind:'evidence',id:'E03'});
+ });
+
+ it('defines the twelve planned investigation points for the art-pending rooms',()=>{
+  expect(FINAL_INTERACTABLES).toHaveLength(12);
+  expect(new Set(FINAL_INTERACTABLES.map(item=>item.id)).size).toBe(FINAL_INTERACTABLES.length);
+  const evidenceIds=new Set(Object.keys(EVIDENCE));
+  const sceneIds=new Set(FINAL_SCENES.map(scene=>scene.id));
+  for(const item of FINAL_INTERACTABLES){
+   expect(evidenceIds.has(item.evidenceId),item.id).toBe(true);
+   expect(sceneIds.has(item.scene),item.id).toBe(true);
+   for(const required of item.requires??[])expect(evidenceIds.has(required),`${item.id} ${required}`).toBe(true);
+  }
+  expect(FINAL_INTERACTABLES.filter(item=>item.interaction==='test-whistle').map(item=>item.evidenceId)).toEqual(['E18']);
+  expect(FINAL_INTERACTABLES.filter(item=>item.interaction==='select-receipts').map(item=>item.evidenceId)).toEqual(['E15']);
  });
 
  it('offers the three local locked-room options from the final script',()=>{

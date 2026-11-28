@@ -35,6 +35,7 @@
 
 - 新增 `src/data/cases/silver-whistle/storyFinal.ts`：
   - `FINAL_SCENES`：8 个场景（3 个可玩 + 5 个 `awaiting-art`）及各自美术需求。
+  - `FINAL_INTERACTABLES`：艾琳原房、医生房、配膳间、阁楼的 12 个交互点，含证据、前置条件与特殊交互（试鸣、点选收据、开保险箱）。
   - `ARRIVAL_DIALOGUE`、`DOCTOR_RETURN_DIALOGUE`、`MARTHA_QUESTIONING`、`NIGHT_CONFRONTATION_DIALOGUE`、`ENDING_DIALOGUE`。
   - `FINAL_REASONING`：终稿 5 个推理问题。
   - `ACCUSATION_EVIDENCE_GROUPS`：送药机会 / 旧案与动机 / 现场布置三组证据。
