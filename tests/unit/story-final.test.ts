@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { EVIDENCE } from '../../src/data/cases/silver-whistle/evidence';
 import { OPENING_CG, OPENING_DIALOGUE } from '../../src/data/cases/silver-whistle/dialogues';
+import { HYPOTHESES } from '../../src/data/cases/silver-whistle/relations';
+import { LOCAL_REASONING } from '../../src/core/state/investigation';
 import {
   ACCUSATION_EVIDENCE_GROUPS,
   ARRIVAL_DIALOGUE,
@@ -57,6 +59,13 @@ describe('final story baseline',()=>{
  it('awards E03 when the manor-arrival dialogue completes',()=>{
   expect(ARRIVAL_DIALOGUE).toHaveLength(6);
   expect(ARRIVAL_DIALOGUE.at(-1)?.effect).toEqual({kind:'evidence',id:'E03'});
+ });
+
+ it('offers the three local locked-room options from the final script',()=>{
+  expect(LOCAL_REASONING.options).toHaveLength(3);
+  expect(LOCAL_REASONING.options.map(option=>option.id)).toEqual(['A','B','C']);
+  const targets=new Set(HYPOTHESES.map(hypothesis=>hypothesis.id));
+  for(const option of LOCAL_REASONING.options)expect(targets.has(option.targetId),option.targetId).toBe(true);
  });
 
  it('drops the old ribbon-on-rope and medicine-cup details from the playable slice',()=>{

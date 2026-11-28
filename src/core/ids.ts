@@ -10,6 +10,6 @@ export const HYPOTHESIS_IDS={
   ANIMAL_THROUGH_VENT:'animal-through-vent',PREEXISTING_DANGER:'preexisting-danger',SOUND_THROUGH_VENT:'sound-through-vent',
   STAGED_APPARATUS:'staged-apparatus',DRUG_IN_MEDICINE:'drug-in-medicine',PRENUPTIAL_AUDIT:'prenuptial-audit',
   MARTHA_BOTH_CASES:'martha-both-cases',INHERITANCE_MOTIVE:'inheritance-motive',REPAIR_PRETEXT:'repair-pretext',
-  SNAKE_AS_RIBBON:'snake-as-ribbon',WHISTLE_KILLS:'whistle-kills',
+  SNAKE_AS_RIBBON:'snake-as-ribbon',WHISTLE_KILLS:'whistle-kills',RECORD_FAKED:'record-faked',
 } as const;
 export const INTERACTABLE_IDS={DOOR_WINDOW_LOCK:'lydia-door-window-lock',VENT_MESH:'lydia-vent-mesh',FALSE_BELL_ROPE:'lydia-false-bell-rope'} as const;

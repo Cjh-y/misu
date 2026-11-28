@@ -1,10 +1,10 @@
-import { DEDUCTIONS, investigationObjective, resolveDeduction } from './core/state/investigation';
+import { DEDUCTIONS, LOCAL_REASONING, investigationObjective, resolveDeduction } from './core/state/investigation';
 import Phaser from 'phaser';
 import { usesTouchControls, syncInputMode } from './systems/input/device';
 import { GameAudio } from './systems/audio/audio';
 import { WorldScene } from './game/scenes/WorldScene';
 import { initialGameState, discoverEvidence, setScene } from './core/state/gameState';
-import { HYPOTHESIS_IDS, SCENES } from './core/ids';
+import { EVIDENCE_IDS, HYPOTHESIS_IDS, SCENES } from './core/ids';
 import { loadGame, saveGame, resetSave } from './core/save/save';
 import { EVIDENCE } from './data/cases/silver-whistle/evidence';
 import { INTERACTABLES } from './data/cases/silver-whistle/interactables';
@@ -34,12 +34,13 @@ let activeDialogue=OPENING_DIALOGUE;
 let activeDialogueKind:'opening'|'watson'|'arrival'='opening';
 let dialogueIndex=0;
 let transitionStage:'out'|'card'|'in'='out';
-let modal:'title'|'dialogue'|'notebook'|'reasoning'|'detail'|'settings'|'transition'|null='title';
+let modal:'title'|'dialogue'|'notebook'|'reasoning'|'detail'|'settings'|'transition'|'local-reasoning'|null='title';
 let selectedEvidence:EvidenceId|null=null;
 let joystickPointer:number|null=null;
 let interactTarget:any=null;
 let saveTimer:number|undefined;
 let returnModal:'title'|'dialogue'|'notebook'|null=null;
+let pendingLocalReasoning=false;
 let editingHypothesisId:string|undefined;
 let lastTravelAt=0;
 const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
@@ -56,8 +57,10 @@ function openPanel(next:'notebook'|'reasoning'|'settings'){
 function closePanel(){
  if(modal==='transition'||modal==='title')return;
  if(modal==='dialogue'){skipDialogue();return;}
+ if(pendingLocalReasoning&&(modal==='detail'||modal==='notebook')){openLocalReasoning();return;}
  editingHypothesisId=undefined;modal=returnModal;returnModal=null;selectedEvidence=null;render();
 }
+function openLocalReasoning(){pendingLocalReasoning=false;editingHypothesisId=undefined;returnModal=null;selectedEvidence=null;modal='local-reasoning';render();}
 function skipDialogue(){while(modal==='dialogue')advanceDialogue();}
 function hallPortal(x:number,feetY:number):'baker'|'lydia'|undefined {
  if(x<34&&Math.abs(feetY-160)<18)return 'baker';
@@ -91,6 +94,7 @@ const render=()=>{
   if(modal==='transition') { overlay.innerHTML=`<div class="transition-wrap ${transitionStage==='card'?'active':''}" data-stage="${transitionStage}"><article class="location-card"><p class="eyebrow">CASE FILE　/　SILVER WHISTLE</p><h2>${transitionTitle}</h2><p>${transitionDescription}</p></article></div>`; return; }
   if(modal==='notebook') { overlay.innerHTML=`<div class="panel-scrim notebook-scrim"><article class="panel notebook-panel"><header><div><p class="eyebrow">CASE NOTEBOOK</p><h2>案件笔记</h2></div><button data-action="close" class="close">×</button></header><nav class="tabs"><span class="active">证据 ${state.discoveredEvidence.length}</span><button data-action="review">现场复盘</button></nav><div class="evidence-list">${state.discoveredEvidence.map(id=>{const e=EVIDENCE[id];const art=['E06','E08','E09'].includes(id)?` art-${id.toLowerCase()}`:'';return `<button class="evidence-card" data-evidence="${id}"><span class="icon${art}">${art?'':e.icon}</span><span><b>${e.name}</b><small>${e.source}</small></span><span>›</span></button>`}).join('')||'<p class="muted">尚未发现证据</p>'}</div><section class="case-review"><h3>调查方向</h3><p>${investigationObjective(state)}</p><h3>推演记录</h3>${DEDUCTIONS.filter(d=>state.hypothesisState[`deduction-choice:${d.id}`]!==undefined).map(d=>`<p><b>${d.title}</b><br>${d.choices[Number(state.hypothesisState[`deduction-choice:${d.id}`])]??'未选择'}<br>${state.hypothesisState[`deduction:${d.id}`]?d.explanation:'暂定解释：仍有待说明的证据关系，可继续调查后修改。'}</p>`).join('')||'<p class="muted">在推理板将证据与解释联系起来。</p>'}</section><footer class="panel-foot">${Math.max(0,Object.values(EVIDENCE).filter(e=>e.availableInSlice!==false).length-state.discoveredEvidence.length)} 项当前区域记录尚未发现</footer></article></div>`; return; }
   if(modal==='detail' && selectedEvidence) { const e=EVIDENCE[selectedEvidence]; const art=['E06','E08','E09'].includes(e.id)?`<div class="evidence-detail-art art-${e.id.toLowerCase()}" role="img" aria-label="${e.name}"></div>`:''; overlay.innerHTML=`<div class="evidence-scrim"><article class="evidence-reveal"><header><p class="eyebrow">EVIDENCE · ${e.id}</p><button data-action="close" class="close" aria-label="关闭">×</button></header><div class="evidence-heading"><span class="evidence-mark">${e.icon}</span><h2>${e.name}</h2></div>${art}<p class="detail-desc">${e.description}</p><div class="evidence-source">来源　${e.source}</div><h3>福尔摩斯的观察</h3><div class="evidence-observations">${e.observations.map(o=>`<blockquote>${o}</blockquote>`).join('')}</div><p class="evidence-filed">已记入案件笔记</p><button class="evidence-notebook-link" data-action="notebook">查看案件笔记　›</button></article></div>`;return; }
+  if(modal==='local-reasoning') { overlay.innerHTML=`<div class="panel-scrim"><article class="panel reasoning"><header><div><p class="eyebrow">LOCAL REASONING</p><h2>密室里的危险</h2></div></header><p class="muted">${LOCAL_REASONING.question}</p><div class="stack">${LOCAL_REASONING.options.map(option=>`<button data-action="local-deduce" data-id="${option.id}">${option.id} · ${option.label}</button>`).join('')}</div><p class="muted">三项都可继续探索；这里不结束案件，也不强迫猜对。</p></article></div>`; return; }
   if(modal==='reasoning') { const current=state.hypotheses.filter(h=>h.status!=='withdrawn'); overlay.innerHTML=`<div class="panel-scrim"><article class="panel reasoning"><header><div><p class="eyebrow">REASONING BOARD</p><h2>建立案件假设</h2></div><button data-action="close" class="close">×</button></header><p class="muted">假设是暂时的解释。证据会显示支持、冲突或仍待解释之处；由你决定是否保留。</p>${renderDeductions()}<div class="suggestion"><small>可从这个疑问开始</small><p>${HYPOTHESES[0].statement}</p><button data-action="suggest">采用为我的假设</button></div><form id="hypothesis-form"><label for="hypothesis">写下或修改你的假设</label><textarea id="hypothesis" name="hypothesis" maxlength="280" placeholder="例如：某种动物通过通气孔进入房间，并利用铃绳靠近床铺"></textarea><button class="primary">建立假设</button></form>${current.map(h=>{const relation=h.relationTarget?assessHypothesis(h.relationTarget,state,EVIDENCE):{assessment:'unknown' as const,supporting:[],contradicting:[]};const label=relation.contradicting.length?`有 ${relation.contradicting.length} 项待解释矛盾`:relation.assessment==='unexplained'?'有支持证据和矛盾同时存在':relation.assessment==='supported'?'有证据支持':'尚无关联证据';return `<section class="hypothesis-card"><div class="tag ${relation.assessment}">${label}</div><p>${escapeHtml(h.text)}</p><button data-action="conflicts" data-id="${h.id}">查看证据关系 (${relation.supporting.length+relation.contradicting.length})</button><button data-action="retain" data-id="${h.id}">保留</button><button data-action="edit" data-id="${h.id}">修改</button><button data-action="withdraw" data-id="${h.id}">撤回</button><div class="relations" id="relations-${h.id}" hidden>${[...relation.supporting.map(e=>({e,kind:'支持'})),...relation.contradicting.map(e=>({e,kind:'矛盾'}))].map(({e,kind})=>`<p><b>${kind} · ${e.name}</b><br>${e.relations.find(r=>r.targetId===h.relationTarget)?.note}</p>`).join('')||'<p class="muted">目前没有已发现且与此假设关联的证据。</p>'}</div></section>`;}).join('')}<footer class="panel-foot">假设可随时修改或撤回，不会因暂时不完整而中断调查。</footer></article></div>`; return; }
   if(modal==='settings') { overlay.innerHTML=`<div class="panel-scrim"><article class="panel"><header><h2>设置</h2><button data-action="close" class="close">×</button></header><p>进度自动保存在本机浏览器。</p><button data-action="audio" aria-pressed="${audio.isEnabled()}">声音：${audio.isEnabled()?'开启':'关闭'}</button><button class="danger" data-action="reset">重置存档</button></article></div>`; return; }
   overlay.innerHTML='';
@@ -140,7 +144,7 @@ function showRoomObservation(item:{id:string;title:string;description:string;obs
  state={...state,investigatedObjects:item.once?[...new Set([...state.investigatedObjects,item.id])]:state.investigatedObjects};
  selectedEvidence=null;modal='detail';persist(true);renderInteractDetail(item);
 }
-function showObservation(item:any){ const already=state.investigatedObjects.includes(item.id),alreadyFiled=!!item.evidenceId&&state.discoveredEvidence.includes(item.evidenceId); state={...state,investigatedObjects:already?state.investigatedObjects:[...state.investigatedObjects,item.id]}; if(item.evidenceId) state=discoverEvidence(state,item.evidenceId); modal='detail'; selectedEvidence=item.evidenceId ?? null; persist(true); renderInteractDetail(item,alreadyFiled); }
+function showObservation(item:any){ const already=state.investigatedObjects.includes(item.id),alreadyFiled=!!item.evidenceId&&state.discoveredEvidence.includes(item.evidenceId); state={...state,investigatedObjects:already?state.investigatedObjects:[...state.investigatedObjects,item.id]}; if(item.evidenceId) state=discoverEvidence(state,item.evidenceId); if(item.evidenceId===EVIDENCE_IDS.BEDSIDE_SAMPLES&&!alreadyFiled&&!state.storyFlags.localReasoningDone)pendingLocalReasoning=true; modal='detail'; selectedEvidence=item.evidenceId ?? null; persist(true); renderInteractDetail(item,alreadyFiled); }
 function renderInteractDetail(item:any,alreadyFiled=false){
  modal='detail';returnModal=null;root.dataset.blocked='true';joystickPointer=null;root.querySelector<HTMLElement>('#stick i')!.style.transform='';game.scene.getScene('world').events.emit('ui-blocked',true);audio.play(item.evidenceId&&!alreadyFiled?'evidence':'paper');
  const evidence=item.evidenceId?EVIDENCE[item.evidenceId]:null;
@@ -151,8 +155,8 @@ root.addEventListener('click',e=>{
  const target=(e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-evidence]'); if(!target)return;
  if(target.dataset.evidence){returnModal='notebook';selectedEvidence=target.dataset.evidence as EvidenceId;modal='detail';render();return;}
  const action=target.dataset.action;
- if(action==='new'){/* OPENING CG hook: insert the pending CG stage here, before the opening dialogue. */window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;modal='dialogue';persist(true);game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D});render();}
- else if(action==='continue'){const loaded=loadGame();if(loaded){state=loaded;openingIndex=loaded.dialogueProgress.opening??0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=openingIndex;modal=loaded.storyFlags.openingComplete?null:'dialogue';audio.setScene(loaded.currentScene);game.scene.start('world',{scene:loaded.currentScene,position:{...loaded.playerPosition},worldPosition:loaded.playerWorldPosition3D});render();if(modal===null)maybeStartArrivalDialogue();}}
+ if(action==='new'){/* OPENING CG hook: insert the pending CG stage here, before the opening dialogue. */window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';pendingLocalReasoning=false;returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;modal='dialogue';persist(true);game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D});render();}
+ else if(action==='continue'){const loaded=loadGame();if(loaded){state=loaded;openingIndex=loaded.dialogueProgress.opening??0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=openingIndex;pendingLocalReasoning=loaded.discoveredEvidence.includes(EVIDENCE_IDS.BEDSIDE_SAMPLES)&&!loaded.storyFlags.localReasoningDone;modal=loaded.storyFlags.openingComplete?null:'dialogue';audio.setScene(loaded.currentScene);game.scene.start('world',{scene:loaded.currentScene,position:{...loaded.playerPosition},worldPosition:loaded.playerWorldPosition3D});render();if(modal===null){maybeStartArrivalDialogue();if(modal===null&&pendingLocalReasoning&&state.currentScene===SCENES.LYDIA_ROOM)openLocalReasoning();}}}
  else if(action==='next'){advanceDialogue();}
  else if(action==='notebook'){openPanel('notebook');}
  else if(action==='review'){root.querySelector('.case-review')?.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -160,9 +164,10 @@ root.addEventListener('click',e=>{
  else if(action==='settings'){openPanel('settings');}
  else if(action==='close'){closePanel();}
  else if(action==='skip-dialogue'){skipDialogue();}
+ else if(action==='local-deduce'){const option=LOCAL_REASONING.options.find(option=>option.id===target.dataset.id);if(!option)return;state=createHypothesis(state,option.statement,Date.now(),option.targetId);state={...state,storyFlags:{...state.storyFlags,localReasoningDone:true}};deductionFeedback=option.note;const nearby=root.querySelector<HTMLElement>('#nearby');if(nearby)nearby.textContent=option.note;pendingLocalReasoning=false;selectedEvidence=null;modal=null;persist(true);render();}
  else if(action==='deduce'){const before=state;state=resolveDeduction(state,target.dataset.id!,Number(target.dataset.choice));deductionFeedback=state===before?'先调查这条推论需要的证据。':state.hypothesisState[`deduction:${target.dataset.id}`]?'证据关系已记入现场复盘。':'暂存这条解释：目前没有覆盖现有证据。可以继续调查，之后回来修改。';audio.play(state===before?'paper':'evidence');persist(true);render();}
  else if(action==='audio'){audio.toggle();render();}
- else if(action==='reset'){window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';returnModal=null;modal='title';game.scene.start('world');render();}
+ else if(action==='reset'){window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';pendingLocalReasoning=false;returnModal=null;modal='title';game.scene.start('world');render();}
  else if(action==='suggest'){state=createHypothesis(state,HYPOTHESES[0].statement,Date.now(),HYPOTHESIS_IDS.ANIMAL_THROUGH_VENT);persist(true);render();}
  else if(action==='conflicts'){const el=document.querySelector(`#relations-${target.dataset.id}`);if(el)el.toggleAttribute('hidden');}
  else if(action==='retain'||action==='withdraw'||action==='edit'){const id=target.dataset.id!;const hypothesis=state.hypotheses.find(h=>h.id===id);if(!hypothesis)return;if(action==='edit'){editingHypothesisId=id;const input=document.querySelector<HTMLTextAreaElement>('#hypothesis');if(input)input.value=hypothesis.text;input?.focus();return;} state=updateHypothesis(state,id,hypothesis.text,action==='retain'?'retained':'withdrawn');persist(true);render();}

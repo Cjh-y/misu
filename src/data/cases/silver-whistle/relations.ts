@@ -12,4 +12,5 @@ export const HYPOTHESES: HypothesisRule[] = [
   { id:HYPOTHESIS_IDS.REPAIR_PRETEXT, title:'维修只是搬房借口', statement:'“墙体危险”只是让艾琳搬回莉迪亚旧房的借口。' },
   { id:HYPOTHESIS_IDS.SNAKE_AS_RIBBON, title:'蛇被误认成发带', statement:'蛇的斑纹与发带相似，使莉迪亚在恐惧中把蛇误认成发带。' },
   { id:HYPOTHESIS_IDS.WHISTLE_KILLS, title:'哨声本身致死', statement:'银哨声本身造成了莉迪亚的死亡。' },
+  { id:HYPOTHESIS_IDS.RECORD_FAKED, title:'门窗记录造假', statement:'旧案的门窗记录是伪造的。' },
 ];

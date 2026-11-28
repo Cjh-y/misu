@@ -25,7 +25,13 @@ test('scripted fixed bed and bedside photo can be investigated without invented 
   await page.reload();await page.getByRole('button',{name:'继续案件'}).click();
   await expect.poll(()=>page.evaluate(()=>(window as any).__world?.scene)).toBe('lydia-room');
   await page.keyboard.press('e');await expect(page.locator('.evidence-reveal h2')).toHaveText(sample.title);await expect(page.locator('.evidence-reveal')).toContainText(sample.text);
-  await page.locator('#overlay .close').click();await page.getByRole('button',{name:/案件笔记/}).click();await expect(page.locator(`[data-evidence="${sample.id}"]`)).toBeVisible();await page.locator('#overlay .close').click();
+  await page.locator('#overlay .close').click();
+  if(sample.id==='E10'){
+   await expect(page.getByRole('heading',{name:'密室里的危险'})).toBeVisible();
+   await page.locator('[data-action="local-deduce"][data-id="B"]').click();
+   await expect(page.getByRole('heading',{name:'密室里的危险'})).toHaveCount(0);
+  }
+  await page.getByRole('button',{name:/案件笔记/}).click();await expect(page.locator(`[data-evidence="${sample.id}"]`)).toBeVisible();await page.locator('#overlay .close').click();
  }
 });
 

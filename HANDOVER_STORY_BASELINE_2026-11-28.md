@@ -49,12 +49,14 @@
   - 在 New Game 入口加注释，标明开场 CG 的插入位置。
   - 从 221B 出发进入庄园走廊后，自动播放终稿「到达庄园」对白并发放 E03；Continue 若停在走廊且尚未完成该段，也会续播。
   - 对白运行器支持 `arrival` 类型，统一应用每句 evidence effect。
+  - 首次调查 E10「床头旧照片」并关闭详情后，触发终稿的局部推理“密室里的危险”，三选一后写入案件假设；Continue 停在莉迪亚旧房时会续上未完成的局部推理。
 - 未新增场景、未新增 NPC 世界角色、未接入守夜/结案流程。
 
 ### 测试与文档
 
-- 新增 `tests/unit/story-final.test.ts`：校验 E01–E21 完整、场景/推理/守夜/结局数据一致、开场 9 句与 CG 钩子。
-- 更新 `tests/browser/world-migration.spec.ts` 中 E10 的旧标题与旧观察文本。
+- 新增 `tests/unit/story-final.test.ts`：校验 E01–E21 完整、场景/推理/守夜/结局数据一致、开场 9 句与 CG 钩子、到达对白 E03、局部推理三选项。
+- 更新 `tests/browser/world-migration.spec.ts` 中 E10 的旧标题与旧观察文本，并覆盖 E10 后的局部推理。
+- 更新 `tests/browser/narrative-opening.spec.ts` 与 `tests/browser/lydia-investigation.spec.ts`，覆盖到达庄园对白与 E03。
 - 新增/更新文档：`STORY_FINAL.md`、`README.md`、`STORY_REFERENCE.md`、`NARRATIVE_RUNTIME_AUDIT.md`、`ART_ASSET_REQUESTS.md`。
 
 ## 当前可玩路径
@@ -68,6 +70,7 @@ Title
   → 到达庄园对白（玛莎 / 艾琳 / 华生），获得 E03
   → 走廊中段进入莉迪亚旧房
   → E06 / E07 / E08 / E09 / E10
+  → E10 后局部推理：孔道假设 / 预先带入假设 / 记录造假假设
   → 案件笔记 / 推理板（3 条切片推演）
 ```
 
