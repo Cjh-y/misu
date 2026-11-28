@@ -3,6 +3,8 @@ import { EVIDENCE } from '../../src/data/cases/silver-whistle/evidence';
 import { OPENING_CG, OPENING_DIALOGUE } from '../../src/data/cases/silver-whistle/dialogues';
 import { HYPOTHESES } from '../../src/data/cases/silver-whistle/relations';
 import { LOCAL_REASONING } from '../../src/core/state/investigation';
+import { initialGameState } from '../../src/core/state/gameState';
+import { completeDialogueLine } from '../../src/systems/dialogue/dialogue';
 import {
   ACCUSATION_EVIDENCE_GROUPS,
   ARRIVAL_DIALOGUE,
@@ -60,6 +62,8 @@ describe('final story baseline',()=>{
  it('awards E03 when the manor-arrival dialogue completes',()=>{
   expect(ARRIVAL_DIALOGUE).toHaveLength(6);
   expect(ARRIVAL_DIALOGUE.at(-1)?.effect).toEqual({kind:'evidence',id:'E03'});
+  const filed=completeDialogueLine(ARRIVAL_DIALOGUE.at(-1)!,initialGameState());
+  expect(filed.discoveredEvidence).toContain('E03');
  });
 
  it('defines the twelve planned investigation points for the art-pending rooms',()=>{
