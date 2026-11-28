@@ -4,6 +4,8 @@
 
 当前仓库包含一段可玩的案件开场与调查切片，重点在叙事交互、房间探索、证据记录，以及莉迪亚卧室的 2.5D 世界空间和家具碰撞验证。它还不是完整案件或正式发行版本。
 
+剧情基准已于 2026-11-28 切换为用户提供的最终剧情稿，全文见 [`STORY_FINAL.md`](STORY_FINAL.md)；本轮状态、假设与后续工作见 [`HANDOVER_STORY_BASELINE_2026-11-28.md`](HANDOVER_STORY_BASELINE_2026-11-28.md)。
+
 ## 开始运行
 
 需要 Node.js 20.19+ 或 22.12+（与 Vite 7 的运行要求一致）。
@@ -65,7 +67,7 @@ F4–F8 的专用视图面向 Lydia Bedroom 的开发验收；F3 在其他房间
 - **221B Baker Street**：完整房间美术、家具碰撞与遮挡、室内灯光、Holmes 和 Watson 世界角色、短对话、环境观察及出发流程。
 - **Manor Corridor**：庄园走廊场景、门与房间转换、走廊碰撞和视觉调试。
 - **Lydia Bedroom**：独立房间建筑底图与家具素材；家具以场景实体数据表达位置、尺寸、地面 footprint、占用体积、使用锚点和遮挡关系。房间使用自己的 `WorldProjection`，角色位置和 E06/E08/E09 交互距离以 world X/Z 为依据。
-- **证据与推理**：保留 E01、E02、E06、E08、E09 的数据、证据关系、假设和存档状态。
+- **证据与推理**：E01–E21 的全案数据已落库；当前切片可发现 E01、E02、E06、E07、E08、E09、E10，并保留三条现场推演。E03–E05 与 E11–E21 等待对应场景接入。
 - **输入适配**：桌面键盘与移动端虚拟摇杆、交互按钮共用游戏状态和场景逻辑。
 
 Lydia Bedroom 的 2.5D scene graph 是本仓库的空间验证实现，不代表 221B 或 Manor Corridor 已迁移到同一 world-space 模型。其他房间继续使用共享 Phaser 场景和各自的物理房间配置。
@@ -109,6 +111,8 @@ npx playwright test tests/browser/lydia-investigation.spec.ts
 
 ## 设计与实现文档
 
+- [最终剧情](STORY_FINAL.md)：2026-11-28 剧情基准全文。
+- [剧情基线交接](HANDOVER_STORY_BASELINE_2026-11-28.md)：本轮改动、假设、待确认项与后续工作。
 - [场景物理化系统](SCENE_PHYSICALIZATION_SYSTEM.md)：共享房间配置和物理场景约定。
 - [场景物理化测试路线](SCENE_PHYSICALIZATION_TESTS.md)：手动验证步骤与回归检查。
 - [视觉规范](VISUAL_BIBLE.md)：像素美术、视角、比例与光照基准。

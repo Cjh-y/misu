@@ -2,6 +2,8 @@
 
 Phase 1.5 visual asset backlog. Existing files under `public/assets/art/` are source artwork; the generated originals are preserved under `generated_images/`.
 
+> 2026-11-28：剧情基准已切换为 [`STORY_FINAL.md`](STORY_FINAL.md)。完整剧情新增的场景、道具、证据插画、UI/转场与角色精灵清单见 [`HANDOVER_STORY_BASELINE_2026-11-28.md`](HANDOVER_STORY_BASELINE_2026-11-28.md)。本文以下条目仍是 Phase 1.5 的历史需求，尚未按终稿重排。
+
 ## ART-001
 
 Type: Environment

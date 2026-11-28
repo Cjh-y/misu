@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { EVIDENCE } from '../../src/data/cases/silver-whistle/evidence';
+import { OPENING_CG, OPENING_DIALOGUE } from '../../src/data/cases/silver-whistle/dialogues';
+import {
+  ACCUSATION_EVIDENCE_GROUPS,
+  CASE_CLOSURE,
+  FINAL_REASONING,
+  FINAL_SCENES,
+  NIGHT_WATCH_PLANS,
+} from '../../src/data/cases/silver-whistle/storyFinal';
+
+describe('final story baseline',()=>{
+ it('defines the complete E01-E21 evidence inventory',()=>{
+  const ids=Object.values(EVIDENCE).map(item=>item.id).sort();
+  expect(ids).toEqual(Array.from({length:21},(_,index)=>`E${String(index+1).padStart(2,'0')}`));
+ });
+
+ it('marks the two script gaps as provisional instead of silently inventing canon',()=>{
+  expect(EVIDENCE.E17.provisional).toBe(true);
+  expect(EVIDENCE.E21.provisional).toBe(true);
+  expect(EVIDENCE.E17.name).toBe('旧封存药杯');
+  expect(EVIDENCE.E21.name).toBe('对照检验报告');
+ });
+
+ it('keeps only the three existing rooms playable and lists art needs for the rest',()=>{
+  expect(FINAL_SCENES).toHaveLength(8);
+  expect(FINAL_SCENES.filter(scene=>scene.status==='playable').map(scene=>scene.id)).toEqual(['221b','hall','lydia-room']);
+  for(const scene of FINAL_SCENES.filter(scene=>scene.status==='awaiting-art')){
+   expect(scene.artNeeds.length,scene.id).toBeGreaterThan(0);
+  }
+ });
+
+ it('references only defined evidence from scenes, reasoning and accusation groups',()=>{
+  const defined=new Set(Object.keys(EVIDENCE));
+  for(const scene of FINAL_SCENES)for(const id of scene.evidence)expect(defined.has(id),`${scene.id} ${id}`).toBe(true);
+  for(const question of FINAL_REASONING)for(const id of question.evidence)expect(defined.has(id),`${question.id} ${id}`).toBe(true);
+  for(const group of Object.values(ACCUSATION_EVIDENCE_GROUPS))for(const id of group)expect(defined.has(id),id).toBe(true);
+ });
+
+ it('keeps the final five reasoning questions and three night-watch routes',()=>{
+  expect(FINAL_REASONING.map(question=>question.id)).toEqual(['entry','misdirection','marriage','ribbon','culprit']);
+  expect(NIGHT_WATCH_PLANS.map(plan=>plan.id)).toEqual(['A','B','C']);
+  expect(CASE_CLOSURE.culprit).toBe('玛莎·里德');
+ });
+
+ it('uses the final opening text and leaves the CG hook before the first line',()=>{
+  expect(OPENING_DIALOGUE).toHaveLength(9);
+  expect(OPENING_CG.insertBefore).toBe(OPENING_DIALOGUE[0].id);
+  expect(OPENING_DIALOGUE[0].speaker).toBe('艾琳·维尔');
+  expect(OPENING_DIALOGUE.find(line=>line.id==='opening-decision')?.effect).toEqual({kind:'evidence',id:'E01'});
+  expect(OPENING_DIALOGUE.find(line=>line.id==='opening-evidence-handover')?.effect).toEqual({kind:'evidence',id:'E02'});
+  expect(OPENING_DIALOGUE.map(line=>line.text).join('')).not.toContain('动物标本');
+  expect(OPENING_DIALOGUE.map(line=>line.text).join('')).toContain('没碰那瓶药');
+ });
+
+ it('drops the old ribbon-on-rope and medicine-cup details from the playable slice',()=>{
+  expect(EVIDENCE.E09.description).not.toContain('织带');
+  expect(EVIDENCE.E10.name).toBe('床头旧照片');
+  expect(EVIDENCE.E10.description).not.toContain('药杯');
+  expect(EVIDENCE.E02.description).toContain('没有服用');
+ });
+});

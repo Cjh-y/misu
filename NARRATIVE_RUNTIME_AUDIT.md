@@ -1,5 +1,7 @@
 # Narrative Runtime Audit
 
+> **历史审计（2026-11 之前）。** 2026-11-28 起剧情基准改为 [`STORY_FINAL.md`](STORY_FINAL.md)，本轮改动与当前状态见 [`HANDOVER_STORY_BASELINE_2026-11-28.md`](HANDOVER_STORY_BASELINE_2026-11-28.md)。本文保留当时的切片审计结论。
+
 审计基准：当前仓库工作区代码与数据。本文区分已保留并可运行的 Phase 1.5 垂直切片，与当前源码中没有定义、无法在不新增剧情资料的前提下恢复的内容。没有修改剧情、场景代码或美术资产。
 
 ## Feature audit

@@ -16,10 +16,10 @@ test('clean animation atlas, metre-based room collisions, evidence deductions an
  expect(errors).toEqual([]);
 });
 
-test('scripted old bed and bedside samples can be investigated without invented laboratory results',async({page})=>{
+test('scripted fixed bed and bedside photo can be investigated without invented laboratory results',async({page})=>{
  test.setTimeout(90000);
  await page.addInitScript(()=>window.addEventListener('misu:player-position',(e:any)=>(window as any).__world=e.detail));
- for(const sample of [{x:6.05,z:2.96,title:'固定的床',id:'E07',text:'早六年'},{x:4.05,z:.9,title:'床头药杯与旧照片',id:'E10',text:'没有检验结果'}]){
+ for(const sample of [{x:6.05,z:2.96,title:'固定的床',id:'E07',text:'早六年'},{x:4.05,z:.9,title:'床头旧照片',id:'E10',text:'没喝的药'}]){
   await page.goto('/');
   await page.evaluate(sample=>localStorage.setItem('misu.save.v1',JSON.stringify({schemaVersion:1,caseId:'silver-whistle',savedAt:Date.now(),state:{currentScene:'lydia-room',playerPosition:{x:200,y:200},playerWorldPosition3D:{x:sample.x,y:0,z:sample.z},discoveredEvidence:['E01','E02'],investigatedObjects:[],dialogueFlags:{},storyFlags:{started:true,openingComplete:true,watsonSpoken:true},dialogueProgress:{opening:9},hypotheses:[],hypothesisState:{},unlockedLocations:['221b','hall','lydia-room']}})),sample);
   await page.reload();await page.getByRole('button',{name:'继续案件'}).click();

@@ -25,4 +25,10 @@ export interface EvidenceRelation { kind: 'supports' | 'contradicts' | 'requires
 export interface Evidence {
   id: EvidenceId; name: string; description: string; source: string; observations: string[];
   tags: string[]; relations: EvidenceRelation[]; icon: string;
+  /** Scene or area key for case-wide evidence; planned areas use their storyFinal id. */
+  scene?: string;
+  /** True for evidence the current playable slice can discover; omitted means case-wide only. */
+  availableInSlice?: boolean;
+  /** True when the final script references the entry without defining it. */
+  provisional?: boolean;
 }
