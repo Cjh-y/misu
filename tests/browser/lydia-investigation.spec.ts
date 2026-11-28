@@ -59,6 +59,10 @@ test('New Game → Watson → manor → Lydia: investigate E06, E08 and E09, rec
   await expect(page.locator('#scene-label')).toContainText('庄园走廊',{timeout:8000});
   await expect(page.locator('.transition-wrap')).toHaveCount(0,{timeout:8000});
   await expect(page.locator('.transition-wrap')).toHaveCount(0,{timeout:8000});
+  await expect(page.locator('.dialogue-box')).toBeVisible({timeout:8000});
+  for(let i=0;i<6;i++)await page.locator('.dialogue-hitarea').click();
+  await expect(page.locator('.dialogue-wrap')).toHaveCount(0);
+  await expect.poll(async()=>JSON.parse((await page.evaluate(()=>localStorage.getItem('misu.save.v1')))??'{}').state?.discoveredEvidence).toContain('E03');
 
   await page.keyboard.down('d');await expect(page.locator('#scene-label')).toContainText('莉迪亚旧房',{timeout:10000});await page.keyboard.up('d');
   await expect(page.locator('#scene-label')).toContainText('莉迪亚旧房',{timeout:8000});

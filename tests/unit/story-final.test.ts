@@ -3,6 +3,7 @@ import { EVIDENCE } from '../../src/data/cases/silver-whistle/evidence';
 import { OPENING_CG, OPENING_DIALOGUE } from '../../src/data/cases/silver-whistle/dialogues';
 import {
   ACCUSATION_EVIDENCE_GROUPS,
+  ARRIVAL_DIALOGUE,
   CASE_CLOSURE,
   FINAL_REASONING,
   FINAL_SCENES,
@@ -51,6 +52,11 @@ describe('final story baseline',()=>{
   expect(OPENING_DIALOGUE.find(line=>line.id==='opening-evidence-handover')?.effect).toEqual({kind:'evidence',id:'E02'});
   expect(OPENING_DIALOGUE.map(line=>line.text).join('')).not.toContain('动物标本');
   expect(OPENING_DIALOGUE.map(line=>line.text).join('')).toContain('没碰那瓶药');
+ });
+
+ it('awards E03 when the manor-arrival dialogue completes',()=>{
+  expect(ARRIVAL_DIALOGUE).toHaveLength(6);
+  expect(ARRIVAL_DIALOGUE.at(-1)?.effect).toEqual({kind:'evidence',id:'E03'});
  });
 
  it('drops the old ribbon-on-rope and medicine-cup details from the playable slice',()=>{

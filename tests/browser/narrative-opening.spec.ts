@@ -87,6 +87,10 @@ test('Title → New Game → 221B playable opening → Watson → investigation 
   await expect(page.locator('.transition-wrap')).toHaveCount(0,{timeout:8000});
   await expect(page.locator('.transition-wrap')).toHaveCount(0,{timeout:8000});
   await page.screenshot({path:'screenshots/phase-1-10-1/08-manor-arrival.png'});
+  await expect(page.locator('.dialogue-box')).toBeVisible({timeout:8000});
+  for(let i=0;i<6;i++)await page.locator('.dialogue-hitarea').click();
+  await expect(page.locator('.dialogue-wrap')).toHaveCount(0);
+  await expect.poll(async()=>JSON.parse((await page.evaluate(()=>localStorage.getItem('misu.save.v1')))??'{}').state?.discoveredEvidence).toContain('E03');
 
   await moveOnStick(page,1,0,1300,'莉迪亚旧房');
   await expect(page.locator('#scene-label')).toContainText('莉迪亚旧房',{timeout:8000});

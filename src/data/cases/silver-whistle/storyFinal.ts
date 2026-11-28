@@ -70,7 +70,7 @@ export const FINAL_SCENES: FinalSceneDefinition[] = [
   },
 ];
 
-export interface FinalDialogueLine { id:string; speaker:string; text:string }
+export interface FinalDialogueLine { id:string; speaker:string; text:string; effect?:{kind:'evidence';id:EvidenceId} }
 
 export const ARRIVAL_DIALOGUE: FinalDialogueLine[] = [
   {id:'arrival-martha',speaker:'玛莎',text:'医生去了镇上的诊所。你们能来真好。艾琳的房间已经搬去了迪莉娅的旧房。'},
@@ -78,6 +78,7 @@ export const ARRIVAL_DIALOGUE: FinalDialogueLine[] = [
   {id:'arrival-martha-2',speaker:'玛莎',text:'当然。工匠都这么说。'},
   {id:'arrival-watson',speaker:'华生',text:'今晚的睡前药由谁准备？'},
   {id:'arrival-martha-3',speaker:'玛莎',text:'医生负责原药，我在配膳间分装，十点半送来。两年前也是这样。'},
+  {id:'arrival-evidence',speaker:'系统',text:'获得 E03【送药流程】：医生负责原药，管家单独分装、递送。',effect:{kind:'evidence',id:EVIDENCE_IDS.DELIVERY_PROCESS}},
 ];
 
 export const DOCTOR_RETURN_DIALOGUE: FinalDialogueLine[] = [

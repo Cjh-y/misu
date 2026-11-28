@@ -9,6 +9,8 @@ import { loadGame, saveGame, resetSave } from './core/save/save';
 import { EVIDENCE } from './data/cases/silver-whistle/evidence';
 import { INTERACTABLES } from './data/cases/silver-whistle/interactables';
 import { OPENING_DIALOGUE } from './data/cases/silver-whistle/dialogues';
+import type { DialogueLine } from './data/cases/silver-whistle/dialogues';
+import { ARRIVAL_DIALOGUE } from './data/cases/silver-whistle/storyFinal';
 import { WATSON_DIALOGUE } from './data/cases/silver-whistle/roomNarrative';
 import { HYPOTHESES } from './data/cases/silver-whistle/relations';
 import { assessHypothesis } from './systems/reasoning/evaluate';
@@ -29,7 +31,7 @@ let state:GameState=initialGameState();
 let game:Phaser.Game;
 let openingIndex=0;
 let activeDialogue=OPENING_DIALOGUE;
-let activeDialogueKind:'opening'|'watson'='opening';
+let activeDialogueKind:'opening'|'watson'|'arrival'='opening';
 let dialogueIndex=0;
 let transitionStage:'out'|'card'|'in'='out';
 let modal:'title'|'dialogue'|'notebook'|'reasoning'|'detail'|'settings'|'transition'|null='title';
@@ -97,21 +99,30 @@ game=new Phaser.Game({type:Phaser.AUTO,parent:'game',width:480,height:320,backgr
 
 function changeScene(id:SceneId,position:{x:number;y:number},worldPosition?:WorldPosition3D){state=setScene(state,id,position);state={...state,playerWorldPosition3D:id===SCENES.LYDIA_ROOM?worldPosition:undefined};game.scene.getScene('world').events.emit('set-scene',id,position,worldPosition);audio.setScene(id);persist(true);}
 function persist(immediate=false){ if(!state.storyFlags.started)return;if(immediate){window.clearTimeout(saveTimer);saveTimer=undefined;saveGame(state);return;}if(saveTimer===undefined){saveTimer=window.setTimeout(()=>{saveTimer=undefined;saveGame(state);},450);} }
-function startDialogue(lines:typeof WATSON_DIALOGUE,kind:'opening'|'watson'){
- activeDialogue=lines;activeDialogueKind=kind;dialogueIndex=kind==='opening'?openingIndex:0;modal='dialogue';render();
+function startDialogue(lines:DialogueLine[],kind:'opening'|'watson'|'arrival'){
+ activeDialogue=lines;activeDialogueKind=kind;dialogueIndex=kind==='opening'?openingIndex:(kind==='arrival'?(state.dialogueProgress.arrival??0):0);modal='dialogue';render();
 }
 function advanceDialogue(){
  const line=activeDialogue[dialogueIndex];
+ if(line&&canShowDialogueLine(line,state))state=completeDialogueLine(line,state);
  if(activeDialogueKind==='opening'){
-  if(line&&canShowDialogueLine(line,state))state=completeDialogueLine(line,state);
   openingIndex++;dialogueIndex=openingIndex;state.dialogueProgress.opening=openingIndex;
   if(openingIndex>=OPENING_DIALOGUE.length){state.storyFlags.openingComplete=true;state.dialogueFlags.openingRead=true;modal=null;}
  }else{
-  if(line)state.dialogueProgress.watson=dialogueIndex+1;
+  if(activeDialogueKind==='watson')state.dialogueProgress.watson=dialogueIndex+1;
+  else state.dialogueProgress.arrival=dialogueIndex+1;
   dialogueIndex++;
-  if(dialogueIndex>=activeDialogue.length){state.storyFlags.watsonSpoken=true;state.dialogueFlags.watson221bRead=true;state.investigatedObjects=[...new Set([...state.investigatedObjects,'watson-221b'])];modal=null;}
+  if(dialogueIndex>=activeDialogue.length){
+   if(activeDialogueKind==='watson'){state.storyFlags.watsonSpoken=true;state.dialogueFlags.watson221bRead=true;state.investigatedObjects=[...new Set([...state.investigatedObjects,'watson-221b'])];}
+   else {state.storyFlags.arrivalComplete=true;state.dialogueFlags.arrivalRead=true;}
+   modal=null;
+  }
  }
  persist(true);render();
+}
+function maybeStartArrivalDialogue(){
+ if(state.storyFlags.arrivalComplete||!state.storyFlags.departureComplete||state.currentScene!==SCENES.HALL)return;
+ startDialogue(ARRIVAL_DIALOGUE,'arrival');
 }
 function beginDeparture(){
  if(modal==='transition'||!state.storyFlags.watsonSpoken)return;
@@ -121,7 +132,7 @@ function beginDeparture(){
   state.storyFlags.departureComplete=true;changeScene(SCENES.HALL,{x:100,y:160});transitionStage='card';render();
    window.setTimeout(()=>{
     transitionStage='in';const transition=overlay.querySelector<HTMLElement>('.transition-wrap');transition?.classList.remove('active');if(transition)transition.dataset.stage='in';
-    window.setTimeout(()=>{modal=null;render();},440);
+    window.setTimeout(()=>{modal=null;render();maybeStartArrivalDialogue();},440);
   },950);
  },440);
 }
@@ -141,7 +152,7 @@ root.addEventListener('click',e=>{
  if(target.dataset.evidence){returnModal='notebook';selectedEvidence=target.dataset.evidence as EvidenceId;modal='detail';render();return;}
  const action=target.dataset.action;
  if(action==='new'){/* OPENING CG hook: insert the pending CG stage here, before the opening dialogue. */window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;modal='dialogue';persist(true);game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D});render();}
- else if(action==='continue'){const loaded=loadGame();if(loaded){state=loaded;openingIndex=loaded.dialogueProgress.opening??0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=openingIndex;modal=loaded.storyFlags.openingComplete?null:'dialogue';audio.setScene(loaded.currentScene);game.scene.start('world',{scene:loaded.currentScene,position:{...loaded.playerPosition},worldPosition:loaded.playerWorldPosition3D});render();}}
+ else if(action==='continue'){const loaded=loadGame();if(loaded){state=loaded;openingIndex=loaded.dialogueProgress.opening??0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=openingIndex;modal=loaded.storyFlags.openingComplete?null:'dialogue';audio.setScene(loaded.currentScene);game.scene.start('world',{scene:loaded.currentScene,position:{...loaded.playerPosition},worldPosition:loaded.playerWorldPosition3D});render();if(modal===null)maybeStartArrivalDialogue();}}
  else if(action==='next'){advanceDialogue();}
  else if(action==='notebook'){openPanel('notebook');}
  else if(action==='review'){root.querySelector('.case-review')?.scrollIntoView({behavior:'smooth',block:'start'});}
