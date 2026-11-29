@@ -3,5 +3,7 @@ tests/normalized/
 tests/cards/
 tests/*.mp4
 tests/*.png
+tests/assembly-test-plan.json
+**/.frames/
 editing/normalized/
 editing/cards/
