@@ -49,8 +49,11 @@ describe('final story baseline',()=>{
   expect(CASE_CLOSURE.culprit).toBe('玛莎·里德');
  });
 
- it('uses the final opening text and leaves the CG hook before the first line',()=>{
+ it('uses the final opening text and plays the CG before the first line',()=>{
   expect(OPENING_DIALOGUE).toHaveLength(9);
+  expect(OPENING_CG.status).toBe('ready');
+  expect(OPENING_CG.video.mp4).toBe('/assets/video/opening-cg.mp4');
+  expect(OPENING_CG.skippable).toBe(true);
   expect(OPENING_CG.insertBefore).toBe(OPENING_DIALOGUE[0].id);
   expect(OPENING_DIALOGUE[0].speaker).toBe('艾琳·维尔');
   expect(OPENING_DIALOGUE.find(line=>line.id==='opening-decision')?.effect).toEqual({kind:'evidence',id:'E01'});

@@ -2,16 +2,16 @@ import type { Condition, EvidenceId } from '../../../core/types';
 import { EVIDENCE_IDS } from '../../../core/ids';
 export interface DialogueLine { id:string; speaker: string; text: string; conditions?: Condition[]; effect?: { kind:'evidence'; id:EvidenceId } }
 
-/**
- * Opening CG hook. The user will supply the CG specification in a later pass;
- * the runtime should insert this stage before `OPENING_DIALOGUE` without
- * changing the dialogue ids or evidence effects below.
- */
 export const OPENING_CG = {
   id:'opening-cg',
-  status:'pending-art' as const,
+  status:'ready' as const,
   insertBefore:'opening-greeting',
-  note:'开场 CG 规格待用户补充；暂不占用运行时模态。',
+  video:{
+    mp4:'/assets/video/opening-cg.mp4',
+    poster:'/assets/video/opening-cg-poster.jpg',
+  },
+  durationSeconds:44.1,
+  skippable:true,
 };
 
 export const OPENING_DIALOGUE: DialogueLine[] = [

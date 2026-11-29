@@ -26,11 +26,11 @@ npm run preview
 
 ### 手机单文件版本
 
-运行 `npm run build:standalone` 会生成 `dist/misu-standalone.html`。这个文件会把游戏代码、样式和运行所需的图片全部嵌入 HTML，可下载到手机后尝试用支持本地 HTML 脚本的浏览器打开，不需要在手机上运行 Node.js 或启动服务器。文件会比较大；`file://` 下的存档也取决于浏览器权限，若浏览器禁止本地 HTML 执行脚本或存储，需要改用网页托管方式访问。
+运行 `npm run build:standalone` 会生成 `dist/misu-standalone.html`。这个文件会把游戏代码、样式和运行所需的图片全部嵌入 HTML，可下载到手机后尝试用支持本地 HTML 脚本的浏览器打开，不需要在手机上运行 Node.js 或启动服务器。文件会比较大；`file://` 下的存档也取决于浏览器权限，若浏览器禁止本地 HTML 执行脚本或存储，需要改用网页托管方式访问。单文件版目前不内嵌开场 CG 视频，打开后直接进入 221B 对白。
 
 ## 开始游戏
 
-在标题页选择“开始调查”。开场包含 9 句对白，之后玩家留在 221B，可以自由移动、与华生交谈并调查少量环境对象。和华生交谈后，东南出口会允许玩家前往庄园。进入庄园走廊会自动播放到达对白并取得 E03「送药流程」；调查莉迪亚旧房的床头旧照片后会触发“密室里的危险”局部推理。
+在标题页选择“开始调查”，先播放约 44 秒的概念 CG 开场（可点“跳过”或按 Esc 结束），随后进入 221B 的 9 句开场对白。之后玩家留在 221B，可以自由移动、与华生交谈并调查少量环境对象。和华生交谈后，东南出口会允许玩家前往庄园。进入庄园走廊会自动播放到达对白并取得 E03「送药流程」；调查莉迪亚旧房的床头旧照片后会触发“密室里的危险”局部推理。
 
 庄园走廊连接 221B 与莉迪亚旧房。进入卧室后可调查 E06「房门与窗锁」、E08「通气孔与细密铁网」和 E09「床头假铃绳」。证据可在案件笔记中查看，并用于案件推理板上的假设整理。存档支持继续案件。
 
@@ -84,6 +84,8 @@ src/
   game/world/           Lydia Bedroom 投影、世界房间与 3D scene graph
   systems/              对话、环境交互、推理、触控识别与声音系统
 public/assets/art/      游戏内美术资源
+public/assets/video/    开场 CG 成片与封面
+cg/                     概念 CG 工程、提示词、生成片段与 44 秒成片
 tests/unit/             Vitest 单元测试
 tests/browser/          Playwright 浏览器测试
 screenshots/            各阶段开发验收截图
@@ -112,6 +114,7 @@ npx playwright test tests/browser/lydia-investigation.spec.ts
 ## 设计与实现文档
 
 - [最终剧情](STORY_FINAL.md)：2026-11-28 剧情基准全文。
+- [概念 CG 工程](cg/README.md)：镜头表、H3 提示词与制作记录。
 - [剧情基线交接](HANDOVER_STORY_BASELINE_2026-11-28.md)：本轮改动、假设、待确认项与后续工作。
 - [场景物理化系统](SCENE_PHYSICALIZATION_SYSTEM.md)：共享房间配置和物理场景约定。
 - [场景物理化测试路线](SCENE_PHYSICALIZATION_TESTS.md)：手动验证步骤与回归检查。

@@ -71,6 +71,19 @@
  .cover-mark{font-size:9px;letter-spacing:.15em}.title-eyebrow{font-size:12px}
  .title-cover h1{font-size:49px}.title-cover h2{font-size:17px}
 }
+/* Opening CG: full-screen, skippable, fades into the 221B dialogue. */
+.cg-stage{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#04060a;opacity:1;transition:opacity .5s ease}
+.cg-stage.leaving{opacity:0}
+.cg-video{width:100%;height:100%;object-fit:cover;background:#04060a}
+.cg-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.28),transparent 16%,transparent 78%,rgba(4,6,10,.5))}
+.cg-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:2;padding:9px 16px;border:1px solid #b08a5288;background:#080c12a6;color:#e8dcc6;font:13px 'Noto Serif SC','Songti SC',serif;letter-spacing:.14em;border-radius:2px;cursor:pointer;opacity:.72;transition:opacity .2s;backdrop-filter:blur(6px)}
+.cg-skip:hover,.cg-skip:focus-visible{opacity:1}
+.cg-skip span{opacity:.55;margin-left:6px}
+.cg-play{position:absolute;z-index:3;display:none;align-items:center;gap:10px;padding:14px 24px;border:1px solid #d8a25ab3;background:#080c12c9;color:#f0e0c2;font:16px 'Noto Serif SC','Songti SC',serif;letter-spacing:.18em;cursor:pointer}
+.cg-play span{font-size:13px;color:#d8a25a}
+.cg-stage.needs-gesture .cg-play{display:flex}
+@media (orientation:portrait){.cg-video{object-fit:contain}}
+@media (max-width:600px){.cg-skip{right:16px;bottom:16px;padding:8px 13px;font-size:12px}}
 .touch-actions{display:flex;align-items:flex-end;gap:8px;pointer-events:auto}
 .touch-door{width:56px;height:56px;border-radius:50%;padding:4px;background:#172331e8;border:1px solid #c1a875;color:#e8d6b4;font-size:12px;pointer-events:auto;touch-action:none}
 .touch-door[hidden]{display:none}

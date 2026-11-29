@@ -34,7 +34,7 @@ let activeDialogue=OPENING_DIALOGUE;
 let activeDialogueKind:'opening'|'watson'|'arrival'='opening';
 let dialogueIndex=0;
 let transitionStage:'out'|'card'|'in'='out';
-let modal:'title'|'dialogue'|'notebook'|'reasoning'|'detail'|'settings'|'transition'|'local-reasoning'|null='title';
+let modal:'title'|'dialogue'|'notebook'|'reasoning'|'detail'|'settings'|'transition'|'local-reasoning'|'cg'|null='title';
 let selectedEvidence:EvidenceId|null=null;
 let joystickPointer:number|null=null;
 let interactTarget:any=null;
@@ -43,25 +43,65 @@ let returnModal:'title'|'dialogue'|'notebook'|null=null;
 let pendingLocalReasoning=false;
 let editingHypothesisId:string|undefined;
 let lastTravelAt=0;
+let cgStage:HTMLDivElement|null=null;
+let cgKeyHandler:((event:KeyboardEvent)=>void)|null=null;
 const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const sceneLabels:Record<SceneId,string>={'221b':'贝克街 221B',hall:'庄园走廊','lydia-room':'莉迪亚旧房'};
 let transitionTitle='庄园走廊';
 let transitionDescription='前往莉迪亚旧房';
 function openPanel(next:'notebook'|'reasoning'|'settings'){
- if(modal==='transition')return;
+ if(modal==='transition'||modal==='cg')return;
  if(modal==='title'||modal==='dialogue')returnModal=modal;
  else if(modal!==next)returnModal=null;
  if(next==='reasoning'&&modal!=='reasoning')editingHypothesisId=undefined;
  modal=next;audio.play('paper');render();
 }
 function closePanel(){
- if(modal==='transition'||modal==='title')return;
+ if(modal==='transition'||modal==='title'||modal==='cg')return;
  if(modal==='dialogue'){skipDialogue();return;}
  if(pendingLocalReasoning&&(modal==='detail'||modal==='notebook')){openLocalReasoning();return;}
  editingHypothesisId=undefined;modal=returnModal;returnModal=null;selectedEvidence=null;render();
 }
 function openLocalReasoning(){pendingLocalReasoning=false;editingHypothesisId=undefined;returnModal=null;selectedEvidence=null;modal='local-reasoning';render();}
 function skipDialogue(){while(modal==='dialogue')advanceDialogue();}
+function startOpeningCG(){
+ if(cgStage)return;
+ const cgParam=new URLSearchParams(location.search).get('cg');
+ if(cgParam==='off'||location.protocol==='file:'||(navigator.webdriver&&cgParam!=='on'&&cgParam!=='hold')){modal='dialogue';dialogueIndex=openingIndex;render();return;}
+ modal='cg';
+ const stage=document.createElement('div');
+ stage.className='cg-stage';
+ stage.innerHTML=`<video class="cg-video" playsinline preload="auto" poster="/assets/video/opening-cg-poster.jpg"><source src="/assets/video/opening-cg.mp4" type="video/mp4"/></video><div class="cg-shade" aria-hidden="true"></div><button class="cg-play" type="button" aria-label="播放开场 CG"><span>▶</span>播放开场</button><button class="cg-skip" type="button" aria-label="跳过开场 CG">跳过 <span>×</span></button>`;
+ document.body.appendChild(stage);
+ cgStage=stage;
+ const video=stage.querySelector<HTMLVideoElement>('.cg-video')!;
+ const play=()=>video.play().then(()=>stage.classList.remove('needs-gesture')).catch(()=>stage.classList.add('needs-gesture'));
+ video.addEventListener('ended',finishOpeningCG);
+ if(cgParam!=='hold')video.addEventListener('error',finishOpeningCG);
+ stage.querySelector<HTMLButtonElement>('.cg-play')!.addEventListener('click',event=>{event.stopPropagation();void play();});
+ stage.querySelector<HTMLButtonElement>('.cg-skip')!.addEventListener('click',event=>{event.stopPropagation();finishOpeningCG();});
+ cgKeyHandler=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();finishOpeningCG();}};
+ window.addEventListener('keydown',cgKeyHandler,true);
+ render();
+ // `?cg=hold` keeps the stage up without starting playback, so browser tests
+ // can exercise the overlay and skip control without depending on codecs.
+ if(cgParam!=='hold')void play();
+}
+function finishOpeningCG(){
+ if(!cgStage)return;
+ const stage=cgStage;
+ cgStage=null;
+ if(cgKeyHandler){window.removeEventListener('keydown',cgKeyHandler,true);cgKeyHandler=null;}
+ stage.querySelector<HTMLVideoElement>('.cg-video')?.pause();
+ stage.classList.add('leaving');
+ window.setTimeout(()=>{
+  stage.remove();
+  if(modal!=='cg')return;
+  modal='dialogue';
+  dialogueIndex=openingIndex;
+  render();
+ },520);
+}
 function hallPortal(x:number,feetY:number):'baker'|'lydia'|undefined {
  if(x<34&&Math.abs(feetY-160)<18)return 'baker';
  if(x>=198&&x<=226&&feetY>=156&&feetY<=194)return 'lydia';
@@ -87,8 +127,9 @@ const render=()=>{
   root.dataset.blocked=String(modal!==null);
   root.querySelector<HTMLElement>('#objective')!.textContent=investigationObjective(state);
   if(modal!==null){joystickPointer=null;root.querySelector<HTMLElement>('#stick i')!.style.transform='';}
-  audio.setActive(!!state.storyFlags.started);
+  audio.setActive(!!state.storyFlags.started&&modal!=='cg');
   if(game?.scene.isActive('world'))game.scene.getScene('world').events.emit('ui-blocked',modal!==null);
+  if(modal==='cg')return;
   if(modal==='title') { overlay.innerHTML=`<div class="scrim title-screen"><article class="title-cover" aria-label="谜溯：银哨之后"><p class="cover-mark">CASE FILE　/　A MANOR MYSTERY</p><p class="title-eyebrow">— 一宗庄园旧案 —</p><h1>谜溯</h1><h2>银哨之后</h2><div class="title-rule" aria-hidden="true"><i></i></div><nav class="title-menu" aria-label="主菜单"><button class="title-link primary-link" data-action="new"><span>开始调查</span></button><button class="title-link secondary-link" data-action="continue" ${loadGame()?'':'disabled'}><span>继续案件</span></button><button class="title-archive" data-action="settings">设置与存档</button></nav></article></div>`; return; }
   if(modal==='dialogue') { const line=activeDialogue[dialogueIndex]; const portraitIndex=line.speaker==='华生'?1:line.speaker==='福尔摩斯'?0:line.speaker==='艾琳·维尔'?2:-1; const portraitStyle=portraitIndex<0?'':`background-image:url('/assets/art/characters/portraits/cast-contact-sheet.png');background-position:${portraitIndex*33.333}% 0%;`; overlay.innerHTML=`<div class="dialogue-wrap"><article class="dialogue-box" data-dialogue="${activeDialogueKind}"><button class="dialogue-hitarea" data-action="next" aria-label="继续对话"></button><div class="portrait" style="${portraitStyle}">${portraitIndex<0?line.speaker.slice(0,1):''}</div><div class="dialogue-copy"><b>${line.speaker}</b><p>${line.text}</p></div><span class="dialogue-progress" aria-hidden="true">›</span><button class="dialogue-skip" data-action="skip-dialogue" aria-label="跳过对话">略过 ×</button></article></div>`; return; }
   if(modal==='transition') { overlay.innerHTML=`<div class="transition-wrap ${transitionStage==='card'?'active':''}" data-stage="${transitionStage}"><article class="location-card"><p class="eyebrow">CASE FILE　/　SILVER WHISTLE</p><h2>${transitionTitle}</h2><p>${transitionDescription}</p></article></div>`; return; }
@@ -155,7 +196,7 @@ root.addEventListener('click',e=>{
  const target=(e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-evidence]'); if(!target)return;
  if(target.dataset.evidence){returnModal='notebook';selectedEvidence=target.dataset.evidence as EvidenceId;modal='detail';render();return;}
  const action=target.dataset.action;
- if(action==='new'){/* OPENING CG hook: insert the pending CG stage here, before the opening dialogue. */window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';pendingLocalReasoning=false;returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;modal='dialogue';persist(true);game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D});render();}
+ if(action==='new'){window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';pendingLocalReasoning=false;returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;persist(true);game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D});startOpeningCG();}
  else if(action==='continue'){const loaded=loadGame();if(loaded){state=loaded;openingIndex=loaded.dialogueProgress.opening??0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=openingIndex;pendingLocalReasoning=loaded.discoveredEvidence.includes(EVIDENCE_IDS.BEDSIDE_SAMPLES)&&!loaded.storyFlags.localReasoningDone;modal=loaded.storyFlags.openingComplete?null:'dialogue';audio.setScene(loaded.currentScene);game.scene.start('world',{scene:loaded.currentScene,position:{...loaded.playerPosition},worldPosition:loaded.playerWorldPosition3D});render();if(modal===null){maybeStartArrivalDialogue();if(modal===null&&pendingLocalReasoning&&state.currentScene===SCENES.LYDIA_ROOM)openLocalReasoning();}}}
  else if(action==='next'){advanceDialogue();}
  else if(action==='notebook'){openPanel('notebook');}
