@@ -1,0 +1,41 @@
+# 谜溯 8080 静态站（nginx）
+# 替换原来的 python3 -m http.server，保持端口 8080 与 webroot 不变。
+# 目的：支持 HTTP Range（iOS/Safari 视频播放需要 206）与 gzip。
+
+server {
+    listen 8080;
+    listen [::]:8080;
+    server_name _;
+
+    root /opt/misu-8705375;
+    index index.html;
+    charset utf-8;
+
+    gzip on;
+    gzip_vary on;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /favicon.ico {
+        access_log off;
+        log_not_found off;
+        return 204;
+    }
+
+    location = /assets/video/opening-cg.mp4 {
+        add_header Cache-Control "public, max-age=3600";
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -45,6 +45,8 @@ let editingHypothesisId:string|undefined;
 let lastTravelAt=0;
 let cgStage:HTMLDivElement|null=null;
 let cgKeyHandler:((event:KeyboardEvent)=>void)|null=null;
+let cgAbort:AbortController|null=null;
+let cgBlobUrl:string|null=null;
 const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const sceneLabels:Record<SceneId,string>={'221b':'贝克街 221B',hall:'庄园走廊','lydia-room':'莉迪亚旧房'};
 let transitionTitle='庄园走廊';
@@ -67,17 +69,83 @@ function skipDialogue(){while(modal==='dialogue')advanceDialogue();}
 function startOpeningCG(){
  if(cgStage)return;
  const cgParam=new URLSearchParams(location.search).get('cg');
- if(cgParam==='off'||location.protocol==='file:'||(navigator.webdriver&&cgParam!=='on'&&cgParam!=='hold')){modal='dialogue';dialogueIndex=openingIndex;render();return;}
+ if(cgParam==='off'||location.protocol==='file:'||(navigator.webdriver&&cgParam!=='on'&&cgParam!=='hold'&&cgParam!=='blob')){modal='dialogue';dialogueIndex=openingIndex;render();return;}
  modal='cg';
  const stage=document.createElement('div');
  stage.className='cg-stage';
- stage.innerHTML=`<video class="cg-video" playsinline preload="auto" poster="/assets/video/opening-cg-poster.jpg"><source src="/assets/video/opening-cg.mp4" type="video/mp4"/></video><div class="cg-shade" aria-hidden="true"></div><button class="cg-play" type="button" aria-label="播放开场 CG"><span>▶</span>播放开场</button><button class="cg-skip" type="button" aria-label="跳过开场 CG">跳过 <span>×</span></button>`;
+ stage.innerHTML=`<video class="cg-video" playsinline preload="none" poster="/assets/video/opening-cg-poster.jpg"></video><div class="cg-shade" aria-hidden="true"></div><div class="cg-load" aria-hidden="true"><i></i><span>0%</span></div><button class="cg-play" type="button" aria-label="播放开场 CG"><span>▶</span>播放开场</button><button class="cg-skip" type="button" aria-label="跳过开场 CG">跳过 <span>×</span></button>`;
  document.body.appendChild(stage);
  cgStage=stage;
+ const controller=new AbortController();
+ cgAbort=controller;
  const video=stage.querySelector<HTMLVideoElement>('.cg-video')!;
- const play=()=>video.play().then(()=>stage.classList.remove('needs-gesture')).catch(()=>stage.classList.add('needs-gesture'));
+ const loadFill=stage.querySelector<HTMLElement>('.cg-load i')!;
+ const loadText=stage.querySelector<HTMLElement>('.cg-load span')!;
+ const source='/assets/video/opening-cg.mp4';
+ const useBlob=cgParam==='blob'||matchMedia('(pointer:coarse)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
+ const setLoad=(percent:number)=>{
+  const value=Math.max(0,Math.min(100,percent));
+  loadFill.style.width=`${value.toFixed(1)}%`;
+  loadText.textContent=`${Math.round(value)}%`;
+ };
+ const updateBuffered=()=>{
+  const duration=video.duration;
+  let percent=0;
+  if(Number.isFinite(duration)&&duration>0){
+   if(video.buffered.length)percent=video.buffered.end(video.buffered.length-1)/duration*100;
+   else if(video.currentTime>0)percent=video.currentTime/duration*100;
+  }
+  setLoad(percent);
+ };
+ const play=()=>{video.play().then(()=>{stage.classList.remove('needs-gesture');stage.classList.remove('load-error');}).catch(()=>stage.classList.add('needs-gesture'));};
+ const showError=()=>{stage.classList.add('load-error');stage.classList.add('needs-gesture');loadText.textContent='加载失败，可跳过';};
+ const loadViaFetch=async()=>{
+  try{
+   const response=await fetch(source,{signal:controller.signal});
+   if(!response.ok)throw new Error(`HTTP ${response.status}`);
+   const total=Number(response.headers.get('content-length')||0);
+   let blob:Blob;
+   if(response.body){
+    const reader=response.body.getReader();
+    const chunks:Uint8Array[]=[];
+    let received=0;
+    for(;;){
+     const {done,value}=await reader.read();
+     if(done)break;
+     if(!value)continue;
+     chunks.push(value);
+     received+=value.length;
+     if(total)setLoad(Math.min(99,received/total*100));
+    }
+    blob=new Blob(chunks as BlobPart[],{type:'video/mp4'});
+   }else{
+    blob=await response.blob();
+   }
+   setLoad(100);
+   cgBlobUrl=URL.createObjectURL(blob);
+   video.src=cgBlobUrl;
+   video.load();
+   void play();
+  }catch(error){
+   if((error as Error).name==='AbortError')return;
+   showError();
+  }
+ };
+ let fallbackStarted=false;
+ const loadNative=()=>{
+  video.src=source;
+  video.addEventListener('loadedmetadata',updateBuffered);
+  video.addEventListener('progress',updateBuffered);
+  video.addEventListener('timeupdate',updateBuffered);
+  video.addEventListener('canplay',updateBuffered);
+  video.load();
+  void play();
+ };
+ video.addEventListener('playing',()=>{setLoad(100);stage.classList.add('ready');});
+ video.addEventListener('waiting',()=>stage.classList.remove('ready'));
+ video.addEventListener('stalled',()=>stage.classList.remove('ready'));
  video.addEventListener('ended',finishOpeningCG);
- if(cgParam!=='hold')video.addEventListener('error',finishOpeningCG);
+ video.addEventListener('error',()=>{if(!fallbackStarted&&!useBlob){fallbackStarted=true;void loadViaFetch();}else{showError();}});
  stage.querySelector<HTMLButtonElement>('.cg-play')!.addEventListener('click',event=>{event.stopPropagation();void play();});
  stage.querySelector<HTMLButtonElement>('.cg-skip')!.addEventListener('click',event=>{event.stopPropagation();finishOpeningCG();});
  cgKeyHandler=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();finishOpeningCG();}};
@@ -85,12 +153,14 @@ function startOpeningCG(){
  render();
  // `?cg=hold` keeps the stage up without starting playback, so browser tests
  // can exercise the overlay and skip control without depending on codecs.
- if(cgParam!=='hold')void play();
+ if(cgParam!=='hold'){if(useBlob)void loadViaFetch();else loadNative();}
 }
 function finishOpeningCG(){
  if(!cgStage)return;
  const stage=cgStage;
  cgStage=null;
+ cgAbort?.abort();cgAbort=null;
+ if(cgBlobUrl){URL.revokeObjectURL(cgBlobUrl);cgBlobUrl=null;}
  if(cgKeyHandler){window.removeEventListener('keydown',cgKeyHandler,true);cgKeyHandler=null;}
  stage.querySelector<HTMLVideoElement>('.cg-video')?.pause();
  stage.classList.add('leaving');
