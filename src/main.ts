@@ -47,6 +47,7 @@ let cgStage:HTMLDivElement|null=null;
 let cgKeyHandler:((event:KeyboardEvent)=>void)|null=null;
 let cgAbort:AbortController|null=null;
 let cgBlobUrl:string|null=null;
+let cgFinishCallback:(()=>void)|null=null;
 const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const sceneLabels:Record<SceneId,string>={'221b':'贝克街 221B',hall:'庄园走廊','lydia-room':'莉迪亚旧房'};
 let transitionTitle='庄园走廊';
@@ -66,10 +67,11 @@ function closePanel(){
 }
 function openLocalReasoning(){pendingLocalReasoning=false;editingHypothesisId=undefined;returnModal=null;selectedEvidence=null;modal='local-reasoning';render();}
 function skipDialogue(){while(modal==='dialogue')advanceDialogue();}
-function startOpeningCG(){
+function startOpeningCG(onDone?:()=>void){
  if(cgStage)return;
+ cgFinishCallback=onDone??null;
  const cgParam=new URLSearchParams(location.search).get('cg');
- if(cgParam==='off'||location.protocol==='file:'||(navigator.webdriver&&cgParam!=='on'&&cgParam!=='hold'&&cgParam!=='blob')){modal='dialogue';dialogueIndex=openingIndex;render();return;}
+ if(cgParam==='off'||location.protocol==='file:'||(navigator.webdriver&&cgParam!=='on'&&cgParam!=='hold'&&cgParam!=='blob')){modal='dialogue';dialogueIndex=openingIndex;render();onDone?.();return;}
  modal='cg';
  const stage=document.createElement('div');
  stage.className='cg-stage';
@@ -166,6 +168,9 @@ function finishOpeningCG(){
  stage.classList.add('leaving');
  window.setTimeout(()=>{
   stage.remove();
+  const done=cgFinishCallback;
+  cgFinishCallback=null;
+  done?.();
   if(modal!=='cg')return;
   modal='dialogue';
   dialogueIndex=openingIndex;
@@ -266,7 +271,7 @@ root.addEventListener('click',e=>{
  const target=(e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-evidence]'); if(!target)return;
  if(target.dataset.evidence){returnModal='notebook';selectedEvidence=target.dataset.evidence as EvidenceId;modal='detail';render();return;}
  const action=target.dataset.action;
- if(action==='new'){window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';pendingLocalReasoning=false;returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;persist(true);startOpeningCG();game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D});}
+ if(action==='new'){window.clearTimeout(saveTimer);saveTimer=undefined;resetSave();state=initialGameState();deductionFeedback='';pendingLocalReasoning=false;returnModal=null;audio.setScene(SCENES.BAKER_STREET);state.storyFlags.started=true;openingIndex=0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=0;persist(true);startOpeningCG(()=>game.scene.start('world',{scene:state.currentScene,position:state.playerPosition,worldPosition:state.playerWorldPosition3D}));}
  else if(action==='continue'){const loaded=loadGame();if(loaded){state=loaded;openingIndex=loaded.dialogueProgress.opening??0;activeDialogue=OPENING_DIALOGUE;activeDialogueKind='opening';dialogueIndex=openingIndex;pendingLocalReasoning=loaded.discoveredEvidence.includes(EVIDENCE_IDS.BEDSIDE_SAMPLES)&&!loaded.storyFlags.localReasoningDone;modal=loaded.storyFlags.openingComplete?null:'dialogue';audio.setScene(loaded.currentScene);game.scene.start('world',{scene:loaded.currentScene,position:{...loaded.playerPosition},worldPosition:loaded.playerWorldPosition3D});render();if(modal===null){maybeStartArrivalDialogue();if(modal===null&&pendingLocalReasoning&&state.currentScene===SCENES.LYDIA_ROOM)openLocalReasoning();}}}
  else if(action==='next'){advanceDialogue();}
  else if(action==='notebook'){openPanel('notebook');}
