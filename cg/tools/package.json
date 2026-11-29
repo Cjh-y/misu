@@ -1,0 +1,12 @@
+{
+  "name": "misu-cg-tools",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Misu CG production tooling: asset extraction, H3 generation, QA, and FFmpeg assembly.",
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "pngjs": "^7.0.0"
+  }
+}

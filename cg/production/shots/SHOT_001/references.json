@@ -1,0 +1,62 @@
+{
+  "shotId": "SHOT_001",
+  "mode": "ref2va",
+  "referenceImageLimit": 9,
+  "count": 6,
+  "references": [
+    {
+      "picture": 1,
+      "label": "<Picture 1>",
+      "file": "environments/ref_221b.png",
+      "resolved": "cg/assets/references/environments/ref_221b.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "221B architecture, furniture placement, warm/cool light split"
+    },
+    {
+      "picture": 2,
+      "label": "<Picture 2>",
+      "file": "characters/irene_face.png",
+      "resolved": "cg/assets/references/characters/irene_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Irene face, hair, blue dress, lace collar, ribbon"
+    },
+    {
+      "picture": 3,
+      "label": "<Picture 3>",
+      "file": "characters/holmes_face.png",
+      "resolved": "cg/assets/references/characters/holmes_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "Holmes facial identity"
+    },
+    {
+      "picture": 4,
+      "label": "<Picture 4>",
+      "file": "characters/holmes_body.png",
+      "resolved": "cg/assets/references/characters/holmes_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "Holmes costume and proportions"
+    },
+    {
+      "picture": 5,
+      "label": "<Picture 5>",
+      "file": "characters/watson_face.png",
+      "resolved": "cg/assets/references/characters/watson_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 4>",
+      "purpose": "Watson facial identity"
+    },
+    {
+      "picture": 6,
+      "label": "<Picture 6>",
+      "file": "characters/watson_body.png",
+      "resolved": "cg/assets/references/characters/watson_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 4>",
+      "purpose": "Watson costume and proportions"
+    }
+  ]
+}

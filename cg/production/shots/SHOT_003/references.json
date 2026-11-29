@@ -1,0 +1,80 @@
+{
+  "shotId": "SHOT_003",
+  "mode": "ref2va",
+  "referenceImageLimit": 9,
+  "count": 8,
+  "references": [
+    {
+      "picture": 1,
+      "label": "<Picture 1>",
+      "file": "environments/ref_lydia_bedroom_complete.png",
+      "resolved": "cg/assets/references/environments/ref_lydia_bedroom_complete.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "complete room composition with bed, vent, rope, wardrobe and desk"
+    },
+    {
+      "picture": 2,
+      "label": "<Picture 2>",
+      "file": "environments/ref_lydia_bed_head.png",
+      "resolved": "cg/assets/references/environments/ref_lydia_bed_head.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "bed head + nightstand + vent + rope on the same north wall"
+    },
+    {
+      "picture": 3,
+      "label": "<Picture 3>",
+      "file": "characters/holmes_body.png",
+      "resolved": "cg/assets/references/characters/holmes_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes costume and proportions"
+    },
+    {
+      "picture": 4,
+      "label": "<Picture 4>",
+      "file": "characters/holmes_face.png",
+      "resolved": "cg/assets/references/characters/holmes_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes facial identity"
+    },
+    {
+      "picture": 5,
+      "label": "<Picture 5>",
+      "file": "characters/holmes_scarf.png",
+      "resolved": "cg/assets/references/characters/holmes_scarf.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "mandatory burgundy scarf, white collar, waistcoat, gold chain"
+    },
+    {
+      "picture": 6,
+      "label": "<Picture 6>",
+      "file": "characters/watson_face.png",
+      "resolved": "cg/assets/references/characters/watson_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "Watson facial identity; background at door"
+    },
+    {
+      "picture": 7,
+      "label": "<Picture 7>",
+      "file": "evidence/E08_vent_mesh_tight.png",
+      "resolved": "cg/assets/references/evidence/E08_vent_mesh_tight.png",
+      "role": "reference_image",
+      "subject": "<Subject 4>",
+      "purpose": "tight vent frame and fine mesh"
+    },
+    {
+      "picture": 8,
+      "label": "<Picture 8>",
+      "file": "props/ref_fake_bell_rope.png",
+      "resolved": "cg/assets/references/props/ref_fake_bell_rope.png",
+      "role": "reference_image",
+      "subject": "<Subject 5>",
+      "purpose": "braided rope, wall hook, tassel"
+    }
+  ]
+}

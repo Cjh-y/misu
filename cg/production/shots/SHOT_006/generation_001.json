@@ -1,0 +1,83 @@
+{
+  "shotId": "SHOT_006",
+  "generation": 1,
+  "model": "MiniMax-H3",
+  "taskId": "468514608914980",
+  "startedAt": "2026-11-29T07:12:42.994Z",
+  "finishedAt": "2026-11-29T07:16:51.586Z",
+  "request": {
+    "resolution": "768P",
+    "duration": 8,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "mode": "ref2va",
+    "references": [
+      {
+        "picture": 1,
+        "file": "characters/lydia_face.png",
+        "role": "reference_image",
+        "purpose": "Lydia's face and hair for the sepia photograph"
+      },
+      {
+        "picture": 2,
+        "file": "characters/holmes_face.png",
+        "role": "reference_image",
+        "purpose": "Holmes facial identity"
+      },
+      {
+        "picture": 3,
+        "file": "characters/holmes_body.png",
+        "role": "reference_image",
+        "purpose": "Holmes costume and proportions"
+      },
+      {
+        "picture": 4,
+        "file": "characters/holmes_scarf.png",
+        "role": "reference_image",
+        "purpose": "mandatory burgundy scarf, white collar, waistcoat"
+      },
+      {
+        "picture": 5,
+        "file": "environments/ref_lydia_bedroom_complete.png",
+        "role": "reference_image",
+        "purpose": "complete room composition: desk, bed, vent, lighting"
+      }
+    ],
+    "promptLength": 5187
+  },
+  "response": {
+    "task_id": "468514608914980"
+  },
+  "task": {
+    "id": "468514608914980",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1795936367,
+    "updated_at": 1795936606,
+    "content": {
+      "url": "https://algeng-video-infer.oss-cn-shanghai.aliyuncs.com/inference_output%2Frollout%2F2026-11-29%2F7b9213df-f398-455a-8b34-836faed1039c%2Foutput_aigc.mp4?Expires=1796023009&OSSAccessKeyId=LTAI5tA8yjKg7HvBRDpzZ8Nk&Signature=Bd8KdcyT1W3ev%2FCyL6xG28JFyE8%3D"
+    },
+    "resolution": "768P",
+    "duration": 8,
+    "usage": {
+      "total_seconds": 8,
+      "input_seconds": 0,
+      "output_seconds": 8,
+      "input_image_count": 5,
+      "total_tokens": 325492,
+      "prompt_tokens": 65100,
+      "completion_tokens": 260392
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  },
+  "output": "generation_001.mp4",
+  "cost": {
+    "outputSeconds": 8,
+    "rateUsdPerSecond": 0.08,
+    "outputUsd": 0.64,
+    "extraImageUsd": 0,
+    "estimatedTotalUsd": 0.64,
+    "note": "Estimate from MiniMax public pricing; the platform invoice is authoritative."
+  }
+}

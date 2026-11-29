@@ -1,0 +1,213 @@
+{
+  "ref": "origin/codex/rebuild",
+  "generatedAt": "2026-11-29T07:11:18.302Z",
+  "files": [
+    {
+      "name": "holmes_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/holmes_face.png",
+      "width": 442,
+      "height": 450,
+      "sha256": "ead7235623428168"
+    },
+    {
+      "name": "watson_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/watson_face.png",
+      "width": 454,
+      "height": 450,
+      "sha256": "9a1141a457f786e8"
+    },
+    {
+      "name": "irene_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/irene_face.png",
+      "width": 437,
+      "height": 444,
+      "sha256": "fbf79ee5f9769f5c"
+    },
+    {
+      "name": "lydia_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/lydia_face.png",
+      "width": 439,
+      "height": 450,
+      "sha256": "b01f7d730b4d42b9"
+    },
+    {
+      "name": "grayson_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/grayson_face.png",
+      "width": 449,
+      "height": 438,
+      "sha256": "fc91e360a9acad77"
+    },
+    {
+      "name": "martha_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/martha_face.png",
+      "width": 443,
+      "height": 438,
+      "sha256": "debc0ac0a53e47fb"
+    },
+    {
+      "name": "lestrade_face.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "portrait",
+      "file": "cg/assets/references/characters/lestrade_face.png",
+      "width": 544,
+      "height": 438,
+      "sha256": "7b574dcc1f14faf0"
+    },
+    {
+      "name": "martha_costume.png",
+      "source": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "kind": "costume",
+      "file": "cg/assets/references/characters/martha_costume.png",
+      "width": 878,
+      "height": 430,
+      "sha256": "2d5436d0f736c435"
+    },
+    {
+      "name": "holmes_body.png",
+      "source": "public/assets/art/characters/sprites/holmes-phase16.png",
+      "kind": "sprite-front",
+      "file": "cg/assets/references/characters/holmes_body.png",
+      "width": 364,
+      "height": 582,
+      "sha256": "111330b7835188c7"
+    },
+    {
+      "name": "holmes_scarf.png",
+      "source": "public/assets/art/characters/sprites/holmes-phase16.png",
+      "kind": "costume-detail",
+      "file": "cg/assets/references/characters/holmes_scarf.png",
+      "width": 354,
+      "height": 333,
+      "sha256": "38b070405c8a781d"
+    },
+    {
+      "name": "watson_body.png",
+      "source": "public/assets/art/characters/sprites/watson.png",
+      "kind": "sprite-front",
+      "file": "cg/assets/references/characters/watson_body.png",
+      "width": 462,
+      "height": 816,
+      "sha256": "7076f44a86def442"
+    },
+    {
+      "name": "E06_door_window_lock.png",
+      "source": "public/assets/art/evidence/evidence-triptych.png",
+      "kind": "evidence-panel",
+      "file": "cg/assets/references/evidence/E06_door_window_lock.png",
+      "width": 649,
+      "height": 809,
+      "sha256": "c82e3af152999f71"
+    },
+    {
+      "name": "E08_vent_mesh.png",
+      "source": "public/assets/art/evidence/evidence-triptych.png",
+      "kind": "evidence-panel",
+      "file": "cg/assets/references/evidence/E08_vent_mesh.png",
+      "width": 651,
+      "height": 809,
+      "sha256": "a6e01066df912320"
+    },
+    {
+      "name": "E09_bell_rope.png",
+      "source": "public/assets/art/evidence/evidence-triptych.png",
+      "kind": "evidence-panel",
+      "file": "cg/assets/references/evidence/E09_bell_rope.png",
+      "width": 650,
+      "height": 809,
+      "sha256": "4569a2690e444eec"
+    },
+    {
+      "name": "E08_vent_mesh_tight.png",
+      "source": "public/assets/art/evidence/evidence-triptych.png",
+      "kind": "evidence-tight",
+      "file": "cg/assets/references/evidence/E08_vent_mesh_tight.png",
+      "width": 384,
+      "height": 324,
+      "sha256": "54a5d651672fabb2"
+    },
+    {
+      "name": "E09_bell_rope_tight.png",
+      "source": "public/assets/art/evidence/evidence-triptych.png",
+      "kind": "evidence-tight",
+      "file": "cg/assets/references/evidence/E09_bell_rope_tight.png",
+      "width": 496,
+      "height": 1536,
+      "sha256": "f2f9c34ff4afe354"
+    },
+    {
+      "name": "ref_lydia_bedroom_complete.png",
+      "source": "public/assets/art/environments/rooms/lydia-bedroom-phase16.png",
+      "kind": "room-complete",
+      "file": "cg/assets/references/environments/ref_lydia_bedroom_complete.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "cafa44945aea3846"
+    },
+    {
+      "name": "ref_lydia_bed_head.png",
+      "source": "public/assets/art/environments/rooms/lydia-bedroom-phase16.png",
+      "kind": "spatial-detail",
+      "file": "cg/assets/references/environments/ref_lydia_bed_head.png",
+      "width": 564,
+      "height": 484,
+      "sha256": "f2ca1c61792da15c"
+    },
+    {
+      "name": "ref_221b.png",
+      "source": "public/assets/art/environments/rooms/221b-room-base.png",
+      "kind": "plate",
+      "file": "cg/assets/references/environments/ref_221b.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ed29a33191d728d0"
+    },
+    {
+      "name": "ref_manor_corridor.png",
+      "source": "public/assets/art/environments/rooms/manor-corridor-room-base.png",
+      "kind": "plate",
+      "file": "cg/assets/references/environments/ref_manor_corridor.png",
+      "width": 1881,
+      "height": 836,
+      "sha256": "7b8975e4b3c81a09"
+    },
+    {
+      "name": "ref_lydia_bedroom.png",
+      "source": "public/assets/art/environments/rooms/lydia-bedroom-room-base.png",
+      "kind": "plate",
+      "file": "cg/assets/references/environments/ref_lydia_bedroom.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "58a4082ff9e7d1e0"
+    },
+    {
+      "name": "ref_fake_bell_rope.png",
+      "source": "public/assets/art/props/fake-bell-rope.png",
+      "kind": "plate",
+      "file": "cg/assets/references/props/ref_fake_bell_rope.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "b97cbf926ee3ead3"
+    },
+    {
+      "name": "ref_london_rain.png",
+      "source": "public/assets/art/title/london-rain.png",
+      "kind": "plate",
+      "file": "cg/assets/references/mood/ref_london_rain.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "11c1ac1c2373b44a"
+    }
+  ]
+}

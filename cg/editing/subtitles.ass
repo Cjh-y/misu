@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,Songti SC,46,&H00E8DDC6,&H00E8DDC6,&H0010141A,&H64000000,0,0,0,0,100,100,2,0,1,2,0,2,60,60,72,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.20,0:00:07.40,Dialogue,,0,0,0,,两年前，姐姐莉迪亚在婚礼前死了。昨夜，我又听见了她死前那声银哨。
+Dialogue: 0,0:00:15.36,0:00:20.16,Dialogue,,0,0,0,,声音可以过去；以这条绳子为路径的动物过不去。
+Dialogue: 0,0:00:36.35,0:00:40.30,Dialogue,,0,0,0,,带子……不对……

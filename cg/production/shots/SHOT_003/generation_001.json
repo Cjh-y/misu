@@ -1,0 +1,89 @@
+{
+  "shotId": "SHOT_003",
+  "generation": 1,
+  "model": "MiniMax-H3",
+  "taskId": "468511274730030",
+  "startedAt": "2026-11-29T06:59:35.854Z",
+  "finishedAt": "2026-11-29T07:03:29.853Z",
+  "request": {
+    "resolution": "768P",
+    "duration": 7,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "mode": "ref2va",
+    "references": [
+      {
+        "picture": 1,
+        "file": "environments/ref_lydia_bedroom.png",
+        "role": "reference_image",
+        "purpose": "room layout, furniture positions, light direction"
+      },
+      {
+        "picture": 2,
+        "file": "characters/holmes_body.png",
+        "role": "reference_image",
+        "purpose": "Holmes costume and proportions"
+      },
+      {
+        "picture": 3,
+        "file": "characters/holmes_face.png",
+        "role": "reference_image",
+        "purpose": "Holmes facial identity"
+      },
+      {
+        "picture": 4,
+        "file": "characters/watson_body.png",
+        "role": "reference_image",
+        "purpose": "Watson costume and proportions"
+      },
+      {
+        "picture": 5,
+        "file": "evidence/E08_vent_mesh.png",
+        "role": "reference_image",
+        "purpose": "vent frame and fine mesh"
+      },
+      {
+        "picture": 6,
+        "file": "evidence/E09_bell_rope.png",
+        "role": "reference_image",
+        "purpose": "false bell rope design"
+      }
+    ],
+    "promptLength": 5385
+  },
+  "response": {
+    "task_id": "468511274730030"
+  },
+  "task": {
+    "id": "468511274730030",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1795935581,
+    "updated_at": 1795935804,
+    "content": {
+      "url": "https://algeng-video-infer.oss-cn-shanghai.aliyuncs.com/inference_output%2Frollout%2F2026-11-29%2F34d1c5cb-9a3a-48a3-bab9-f9fe107e54c7%2Foutput_aigc.mp4?Expires=1796022208&OSSAccessKeyId=LTAI5tA8yjKg7HvBRDpzZ8Nk&Signature=SM0y9gak%2BMy6E06UPmXa%2BORQUEI%3D"
+    },
+    "resolution": "768P",
+    "duration": 7,
+    "usage": {
+      "total_seconds": 7,
+      "input_seconds": 0,
+      "output_seconds": 7,
+      "input_image_count": 6,
+      "total_tokens": 305963,
+      "prompt_tokens": 78120,
+      "completion_tokens": 227843
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  },
+  "output": "generation_001.mp4",
+  "cost": {
+    "outputSeconds": 7,
+    "rateUsdPerSecond": 0.08,
+    "outputUsd": 0.56,
+    "extraImageUsd": 0.04,
+    "estimatedTotalUsd": 0.6,
+    "note": "Estimate from MiniMax public pricing; the platform invoice is authoritative."
+  }
+}

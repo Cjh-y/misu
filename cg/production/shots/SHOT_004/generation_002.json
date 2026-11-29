@@ -1,0 +1,71 @@
+{
+  "shotId": "SHOT_004",
+  "generation": 2,
+  "model": "MiniMax-H3",
+  "taskId": "468509258654308",
+  "startedAt": "2026-11-29T06:50:28.278Z",
+  "finishedAt": "2026-11-29T06:53:48.550Z",
+  "request": {
+    "resolution": "768P",
+    "duration": 6,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "mode": "ref2va",
+    "references": [
+      {
+        "picture": 1,
+        "file": "props/ref_fake_bell_rope.png",
+        "role": "reference_image",
+        "purpose": "rope braid, brass wall hook and tassel; no bell fitting"
+      },
+      {
+        "picture": 2,
+        "file": "evidence/E08_vent_mesh_tight.png",
+        "role": "reference_image",
+        "purpose": "tight vent frame and fine mesh, minimal wallpaper"
+      },
+      {
+        "picture": 3,
+        "file": "environments/ref_lydia_bedroom.png",
+        "role": "reference_image",
+        "purpose": "olive-green wallpaper, wainscoting, warm/cool lighting"
+      }
+    ],
+    "promptLength": 4495
+  },
+  "response": {
+    "task_id": "468509258654308"
+  },
+  "task": {
+    "id": "468509258654308",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1795935032,
+    "updated_at": 1795935226,
+    "content": {
+      "url": "https://algeng-video-infer.oss-cn-shanghai.aliyuncs.com/inference_output%2Frollout%2F2026-11-29%2F5c7731c6-ba58-4ded-9c33-dfd5c7cf6707%2Foutput_aigc.mp4?Expires=1796021628&OSSAccessKeyId=LTAI5tA8yjKg7HvBRDpzZ8Nk&Signature=Qqo7p%2BZAES2Ugq9I1WHuP2VIAuU%3D"
+    },
+    "resolution": "768P",
+    "duration": 6,
+    "usage": {
+      "total_seconds": 6,
+      "input_seconds": 0,
+      "output_seconds": 6,
+      "input_image_count": 3,
+      "total_tokens": 234354,
+      "prompt_tokens": 39060,
+      "completion_tokens": 195294
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  },
+  "output": "generation_002.mp4",
+  "cost": {
+    "outputSeconds": 6,
+    "rateUsdPerSecond": 0.08,
+    "outputUsd": 0.48,
+    "extraImageUsd": 0,
+    "estimatedTotalUsd": 0.48,
+    "note": "Estimate from MiniMax public pricing; the platform invoice is authoritative."
+  }
+}

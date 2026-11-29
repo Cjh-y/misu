@@ -1,0 +1,53 @@
+{
+  "shotId": "SHOT_006",
+  "mode": "ref2va",
+  "referenceImageLimit": 9,
+  "count": 5,
+  "references": [
+    {
+      "picture": 1,
+      "label": "<Picture 1>",
+      "file": "characters/lydia_face.png",
+      "resolved": "cg/assets/references/characters/lydia_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "Lydia's face and hair for the sepia photograph"
+    },
+    {
+      "picture": 2,
+      "label": "<Picture 2>",
+      "file": "characters/holmes_face.png",
+      "resolved": "cg/assets/references/characters/holmes_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes facial identity"
+    },
+    {
+      "picture": 3,
+      "label": "<Picture 3>",
+      "file": "characters/holmes_body.png",
+      "resolved": "cg/assets/references/characters/holmes_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes costume and proportions"
+    },
+    {
+      "picture": 4,
+      "label": "<Picture 4>",
+      "file": "characters/holmes_scarf.png",
+      "resolved": "cg/assets/references/characters/holmes_scarf.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "mandatory burgundy scarf, white collar, waistcoat"
+    },
+    {
+      "picture": 5,
+      "label": "<Picture 5>",
+      "file": "environments/ref_lydia_bedroom_complete.png",
+      "resolved": "cg/assets/references/environments/ref_lydia_bedroom_complete.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "complete room composition: desk, bed, vent, lighting"
+    }
+  ]
+}

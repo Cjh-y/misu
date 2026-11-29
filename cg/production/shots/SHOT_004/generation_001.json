@@ -1,0 +1,77 @@
+{
+  "shotId": "SHOT_004",
+  "generation": 1,
+  "model": "MiniMax-H3",
+  "taskId": "468508345655814",
+  "startedAt": "2026-11-29T06:45:36.737Z",
+  "finishedAt": "2026-11-29T06:48:16.698Z",
+  "request": {
+    "resolution": "768P",
+    "duration": 6,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "mode": "ref2va",
+    "references": [
+      {
+        "picture": 1,
+        "file": "evidence/E09_bell_rope.png",
+        "role": "reference_image",
+        "purpose": "false bell rope design and color"
+      },
+      {
+        "picture": 2,
+        "file": "evidence/E08_vent_mesh.png",
+        "role": "reference_image",
+        "purpose": "vent frame and fine mesh"
+      },
+      {
+        "picture": 3,
+        "file": "props/ref_fake_bell_rope.png",
+        "role": "reference_image",
+        "purpose": "rope braid and tassel texture"
+      },
+      {
+        "picture": 4,
+        "file": "environments/ref_lydia_bedroom.png",
+        "role": "reference_image",
+        "purpose": "wallpaper, wainscoting, warm/cool lighting"
+      }
+    ],
+    "promptLength": 4301
+  },
+  "response": {
+    "task_id": "468508345655814"
+  },
+  "task": {
+    "id": "468508345655814",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1795934739,
+    "updated_at": 1795934888,
+    "content": {
+      "url": "https://algeng-video-infer.oss-cn-shanghai.aliyuncs.com/inference_output%2Frollout%2F2026-11-29%2Fa7a0c518-e20d-44ab-a4d8-9854511aa2bd%2Foutput_aigc.mp4?Expires=1796021296&OSSAccessKeyId=LTAI5tA8yjKg7HvBRDpzZ8Nk&Signature=4MZS4HZxFdEBVhb5Gw2AvL02dI8%3D"
+    },
+    "resolution": "768P",
+    "duration": 6,
+    "usage": {
+      "total_seconds": 6,
+      "input_seconds": 0,
+      "output_seconds": 6,
+      "input_image_count": 4,
+      "total_tokens": 247374,
+      "prompt_tokens": 52080,
+      "completion_tokens": 195294
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  },
+  "output": "generation_001.mp4",
+  "cost": {
+    "outputSeconds": 6,
+    "rateUsdPerSecond": 0.08,
+    "outputUsd": 0.48,
+    "extraImageUsd": 0,
+    "estimatedTotalUsd": 0.48,
+    "note": "Estimate from MiniMax public pricing; the platform invoice is authoritative."
+  }
+}

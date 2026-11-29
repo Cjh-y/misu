@@ -1,0 +1,86 @@
+{
+  "shotId": "SHOT_004",
+  "clip": "generation_002.mp4",
+  "generatedAt": "2026-11-29T06:53:55.135Z",
+  "info": {
+    "format": {
+      "filename": "/Users/cjh/Desktop/谜溯/cg/production/shots/SHOT_004/generation_002.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "6.584000",
+      "size": "729331",
+      "bit_rate": "886185",
+      "probe_score": 100,
+      "tags": {
+        "minor_version": "512",
+        "major_brand": "isom",
+        "compatible_brands": "isomiso2avc1mp41",
+        "AIGC": "{\"Label\":\"1\",\"ContentProducer\":\"MiniMax\",\"ProduceID\":\"384904303770378240\",\"ReservedCode1\":\"{\\\"SecurityData\\\":{\\\"Type\\\":\\\"TC260PG\\\",\\\"Version\\\":1,\\\"PubSD\\\":[{\\\"Type\\\":\\\"DS\\\",\\\"AlgID\\\":\\\"1.2.156.10197.1.501\\\",\\\"TBSData\\\":{\\\"Type\\\":\\\"LabelMataData\\\"},\\\"Signature\\\":\\\"01fa7611a7e7427c136aea6d134fc44a3fe1db33a7108b5882f079be511ac8ec5b4d78c679edafb2fc5f171b6c8ecf54f7950f7a446c88790374f345a717f315\\\"},{\\\"Type\\\":\\\"DS\\\",\\\"AlgID\\\":\\\"1.2.156.10197.1.501\\\",\\\"TBSData\\\":{\\\"Type\\\":\\\"Binding\\\",\\\"BType\\\":\\\"0\\\"},\\\"Signature\\\":\\\"736fd655fb02df65962b717132b22402b30ce608c58875369f51dbd442bd2a031f2091852ac0b0c5573f78f4988fcc72ac4ddc661dbe3ebd5339c1c3ae45b6ac\\\"},{\\\"Type\\\":\\\"PubKey\\\",\\\"AlgID\\\":\\\"1.2.156.10197.1.501\\\",\\\"TBSData\\\":{\\\"Type\\\":\\\"\\\"},\\\"KeyValue\\\":\\\"00a0b3b0b6a0c9b0c89cab328342af4e8221ec5b40799cbe835ab4251f7b47e4fd\\\"}],\\\"Bindings\\\":[{\\\"Type\\\":\\\"Hash\\\",\\\"AlgID\\\":\\\"1.2.156.10197.1.401\\\",\\\"TBSData\\\":{\\\"Type\\\":\\\"\\\"},\\\"Signature\\\":\\\"30e29b433abc2e90af20e3516cd3762e4d0054fc812a68b2b4fc38b09b1ee600\\\"}]}}\",\"ContentPropagator\":\"MiniMax\",\"PropagateID\":\"\",\"ReservedCode2\":\"\"}",
+        "encoder": "Lavf59.27.100"
+      }
+    },
+    "video": {
+      "codec": "h264",
+      "width": 1344,
+      "height": 768,
+      "fps": 24,
+      "duration": 6.583984,
+      "frames": 158,
+      "pixelFormat": "yuv420p"
+    },
+    "audio": {
+      "codec": "aac",
+      "sampleRate": 32000,
+      "channels": 2,
+      "duration": 6.575
+    },
+    "duration": 6.584,
+    "size": 729331
+  },
+  "checks": [
+    {
+      "name": "video stream",
+      "pass": true,
+      "detail": "h264 1344x768 @ 24.000fps"
+    },
+    {
+      "name": "audio stream",
+      "pass": true,
+      "detail": "aac 32000Hz 2ch"
+    },
+    {
+      "name": "duration",
+      "pass": true,
+      "detail": "6.58s (target 6s ±1.0s)"
+    },
+    {
+      "name": "frame rate",
+      "pass": true,
+      "detail": "24.000fps (target 24)"
+    },
+    {
+      "name": "resolution",
+      "pass": true,
+      "detail": "1344x768 (short edge 768)"
+    },
+    {
+      "name": "aspect ratio",
+      "pass": true,
+      "detail": "1.750"
+    },
+    {
+      "name": "audio sample rate",
+      "pass": true,
+      "detail": "32000Hz"
+    },
+    {
+      "name": "frame extraction",
+      "pass": true,
+      "detail": "frames_contact.png"
+    }
+  ],
+  "status": "REVIEW"
+}

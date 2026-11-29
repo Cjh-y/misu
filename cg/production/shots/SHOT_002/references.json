@@ -1,0 +1,53 @@
+{
+  "shotId": "SHOT_002",
+  "mode": "ref2va",
+  "referenceImageLimit": 9,
+  "count": 5,
+  "references": [
+    {
+      "picture": 1,
+      "label": "<Picture 1>",
+      "file": "environments/ref_manor_corridor.png",
+      "resolved": "cg/assets/references/environments/ref_manor_corridor.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "corridor architecture, doorway, sconces, palette"
+    },
+    {
+      "picture": 2,
+      "label": "<Picture 2>",
+      "file": "characters/holmes_body.png",
+      "resolved": "cg/assets/references/characters/holmes_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes costume and proportions"
+    },
+    {
+      "picture": 3,
+      "label": "<Picture 3>",
+      "file": "characters/holmes_face.png",
+      "resolved": "cg/assets/references/characters/holmes_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes facial identity"
+    },
+    {
+      "picture": 4,
+      "label": "<Picture 4>",
+      "file": "characters/watson_body.png",
+      "resolved": "cg/assets/references/characters/watson_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "Watson costume and proportions"
+    },
+    {
+      "picture": 5,
+      "label": "<Picture 5>",
+      "file": "characters/watson_face.png",
+      "resolved": "cg/assets/references/characters/watson_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "Watson facial identity"
+    }
+  ]
+}

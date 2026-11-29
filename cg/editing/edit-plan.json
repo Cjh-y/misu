@@ -1,0 +1,84 @@
+{
+  "mode": "final",
+  "testOnly": false,
+  "generatedAt": "2026-11-29T07:32:06.173Z",
+  "output": "output/misu-cg-final.mp4",
+  "transitionMode": "hard-cut",
+  "transitionSeconds": 0,
+  "subtitles": "editing/subtitles.ass",
+  "totalSeconds": 43.992,
+  "titleCard": "editing/cards/title.mp4",
+  "endCard": "editing/cards/end.mp4",
+  "shots": [
+    {
+      "id": "SHOT_001",
+      "title": "雨夜委托",
+      "status": "APPROVED",
+      "clip": "editing/normalized/SHOT_001.mp4",
+      "source": "cg/production/shots/SHOT_001/selected.mp4",
+      "start": 0.8,
+      "duration": 7,
+      "targetDuration": 7,
+      "trimmed": false
+    },
+    {
+      "id": "SHOT_002",
+      "title": "庄园走廊",
+      "status": "APPROVED",
+      "clip": "editing/normalized/SHOT_002.mp4",
+      "source": "cg/production/shots/SHOT_002/selected.mp4",
+      "start": 7.8,
+      "duration": 7,
+      "targetDuration": 7,
+      "trimmed": false
+    },
+    {
+      "id": "SHOT_003",
+      "title": "旧房",
+      "status": "APPROVED",
+      "clip": "editing/normalized/SHOT_003.mp4",
+      "source": "cg/production/shots/SHOT_003/selected.mp4",
+      "start": 14.8,
+      "duration": 7,
+      "targetDuration": 7,
+      "trimmed": false
+    },
+    {
+      "id": "SHOT_004",
+      "title": "绳与网",
+      "status": "APPROVED",
+      "clip": "editing/normalized/SHOT_004.mp4",
+      "source": "cg/production/shots/SHOT_004/selected.mp4",
+      "start": 21.8,
+      "duration": 6,
+      "targetDuration": 6,
+      "trimmed": false
+    },
+    {
+      "id": "SHOT_005",
+      "title": "托盘",
+      "status": "APPROVED",
+      "clip": "editing/normalized/SHOT_005.mp4",
+      "source": "cg/production/shots/SHOT_005/selected.mp4",
+      "start": 27.8,
+      "duration": 7,
+      "targetDuration": 7,
+      "trimmed": false
+    },
+    {
+      "id": "SHOT_006",
+      "title": "照片与遗言",
+      "status": "APPROVED",
+      "clip": "editing/normalized/SHOT_006.mp4",
+      "source": "cg/production/shots/SHOT_006/selected.mp4",
+      "start": 34.8,
+      "duration": 8,
+      "targetDuration": 8,
+      "trimmed": false
+    }
+  ],
+  "offsets": [
+    0.8,
+    42.2
+  ]
+}

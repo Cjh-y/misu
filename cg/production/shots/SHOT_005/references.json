@@ -1,0 +1,17 @@
+{
+  "shotId": "SHOT_005",
+  "mode": "ref2va",
+  "referenceImageLimit": 9,
+  "count": 1,
+  "references": [
+    {
+      "picture": 1,
+      "label": "<Picture 1>",
+      "file": "characters/martha_costume.png",
+      "resolved": "cg/assets/references/characters/martha_costume.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "Martha's sleeve, apron and restrained bearing (no face)"
+    }
+  ]
+}

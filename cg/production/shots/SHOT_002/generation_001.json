@@ -1,0 +1,83 @@
+{
+  "shotId": "SHOT_002",
+  "generation": 1,
+  "model": "MiniMax-H3",
+  "taskId": "468511370187373",
+  "startedAt": "2026-11-29T06:59:34.680Z",
+  "finishedAt": "2026-11-29T07:03:13.471Z",
+  "request": {
+    "resolution": "768P",
+    "duration": 7,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "mode": "ref2va",
+    "references": [
+      {
+        "picture": 1,
+        "file": "environments/ref_manor_corridor.png",
+        "role": "reference_image",
+        "purpose": "corridor architecture, doorway, sconces, palette"
+      },
+      {
+        "picture": 2,
+        "file": "characters/holmes_body.png",
+        "role": "reference_image",
+        "purpose": "Holmes costume and proportions"
+      },
+      {
+        "picture": 3,
+        "file": "characters/holmes_face.png",
+        "role": "reference_image",
+        "purpose": "Holmes facial identity"
+      },
+      {
+        "picture": 4,
+        "file": "characters/watson_body.png",
+        "role": "reference_image",
+        "purpose": "Watson costume and proportions"
+      },
+      {
+        "picture": 5,
+        "file": "characters/watson_face.png",
+        "role": "reference_image",
+        "purpose": "Watson facial identity"
+      }
+    ],
+    "promptLength": 4550
+  },
+  "response": {
+    "task_id": "468511370187373"
+  },
+  "task": {
+    "id": "468511370187373",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1795935575,
+    "updated_at": 1795935787,
+    "content": {
+      "url": "https://algeng-video-infer.oss-cn-shanghai.aliyuncs.com/inference_output%2Frollout%2F2026-11-29%2F7e6037ef-97c7-4736-924f-1fd7bf5f814c%2Foutput_aigc.mp4?Expires=1796022193&OSSAccessKeyId=LTAI5tA8yjKg7HvBRDpzZ8Nk&Signature=ZR%2F0m0%2F3chYwoSj00YB5xpwR0nQ%3D"
+    },
+    "resolution": "768P",
+    "duration": 7,
+    "usage": {
+      "total_seconds": 7,
+      "input_seconds": 0,
+      "output_seconds": 7,
+      "input_image_count": 5,
+      "total_tokens": 292943,
+      "prompt_tokens": 65100,
+      "completion_tokens": 227843
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  },
+  "output": "generation_001.mp4",
+  "cost": {
+    "outputSeconds": 7,
+    "rateUsdPerSecond": 0.08,
+    "outputUsd": 0.56,
+    "extraImageUsd": 0,
+    "estimatedTotalUsd": 0.56,
+    "note": "Estimate from MiniMax public pricing; the platform invoice is authoritative."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "SHOT_006",
+  "title": "照片与遗言",
+  "status": "APPROVED",
+  "mode": "ref2va",
+  "resolution": "768P",
+  "ratio": "16:9",
+  "duration": 8,
+  "generateAudio": true,
+  "style": "restrained 2D Japanese suspense anime film, hand-painted backgrounds, soft cel shading, fine film grain, muted Victorian palette",
+  "subjectDefinitions": [
+    "<Picture 1> is the face reference for <Subject 1>, Lydia: a Victorian woman in her mid-twenties with auburn hair, dark brown eyes, a pale oval face and soft features. In the old photograph she is shown in sepia, her hair braided low with a mottled patterned ribbon woven through the braid.",
+    "<Picture 2> and <Picture 3> are the face and costume references for <Subject 2>, Sherlock Holmes: a tall, lean detective in his late thirties with dark wavy hair, a pale angular face, a charcoal-grey long coat, a burgundy scarf and a brown waistcoat.",
+    "<Picture 4> is the scarf and upper-body reference for <Subject 2>: the burgundy scarf stays wrapped around his neck over the white collar, with fringed ends hanging down the front of the charcoal coat. It is mandatory in every frame.",
+    "<Picture 5> is the complete room composition reference for <Subject 3>, Lydia's bedroom: the writing desk in the southeast corner, the single bed with its headboard against the north wall, the brass vent and false bell rope above the bed head, the wardrobe against the east wall, warm oil-lamp light on the right and cold blue window light from the north window on the left."
+  ],
+  "summary": "[reference generation] The target video is an eight-second 2D Japanese suspense anime shot in <Subject 3>. <Subject 2> sits at the writing desk holding an old sepia photograph of <Subject 1>. The camera tilts up from the photograph to his face as Lydia's off-screen voice speaks one line; Holmes's lips remain closed, and a distant silver whistle sounds at the end.",
+  "retention": [
+    "<Subject 1> (appears in the photograph): fully_preserved - her auburn hair, dark eyes and oval face are retained; the photograph is rendered in sepia with a braided hairstyle and a mottled patterned ribbon.",
+    "<Subject 2> (appears in [Shot 1]): fully_preserved - his face, dark wavy hair, charcoal coat, burgundy scarf and lean proportions are retained.",
+    "<Subject 3> (appears in [Shot 1]): partially_preserved - the desk, bed, vent, rope and warm/cool light split keep their spatial relationships; the pixel-art surface is translated into a hand-painted anime background.",
+    "<Picture 1> (Lydia identity): fully_preserved - facial identity is retained inside the photograph.",
+    "<Picture 2> (Holmes face): fully_preserved - facial identity is retained.",
+    "<Picture 3> (Holmes costume): fully_preserved - costume and silhouette are retained.",
+    "<Picture 4> (Holmes scarf): fully_preserved - the burgundy scarf, white collar and upper-body costume are retained.",
+    "<Picture 5> (room anchor): partially_preserved - layout and palette are retained, pixel texture is not."
+  ],
+  "detailedDescription": "The target video is in a restrained 2D Japanese suspense anime film style with hand-painted backgrounds, soft cel shading, fine film grain, muted Victorian colors, and naturalistic character acting.\n\n[Shot 1] A close-up begins on a small, worn sepia photograph held in two gloved hands above the writing desk in <Subject 3>. The photograph shows <Subject 1>, Lydia, in a family portrait: a young Victorian woman with auburn hair braided low, dark eyes, a pale oval face, and a mottled patterned ribbon woven through the braid. The paper is yellowed at the corners, the image slightly soft, and the ribbon pattern is the clearest detail. Warm oil-lamp light falls across the photograph from the right; cold blue window light touches the left edge of Holmes's hands.\n\n<Subject 2>, Sherlock Holmes, sits at the desk, his shoulders still, his head angled down toward the photograph. The camera tilts up at slow speed from the photograph to his face, revealing his charcoal coat and the mandatory burgundy scarf wrapped around his neck over the white collar, with its fringed ends hanging down his chest. His expression is controlled: his eyes move once across the photograph, then lift toward the dark shape of the ventilation grate beyond the bed. His lips remain completely closed.\n\nLydia (S1) says in an off-screen voiceover, quiet and short of breath: <d>[Chinese] 带子……不对……</d> Holmes's lips remain completely closed; only his eyelids tighten by a fraction. The camera comes to rest on his face, warm lamp light on the right side and cold window light on the left, the photograph still visible at the bottom edge of the frame. In the final second, a distant silver whistle sounds from beyond the room. Holmes's gaze shifts toward the sound. The shot ends on his still face, the whistle hanging in the air. The same room, costume and warm/cool light ratio continue from the earlier bedroom shots. No blue cravat, no missing scarf, no gore, no corpse, no blood, no modern photograph, no lip movement during the voiceover, no extra text, no pixel-art rendering, and no horror makeup.",
+  "soundscape": "Rain continues softly against the north window. The photograph paper gives a faint dry rustle between the gloves. Holmes breathes once, slowly. Lydia's voice arrives as a thin, close off-screen whisper, and a distant metallic whistle sounds once at the end, thin and directionless.",
+  "music": "A solo piano phrase at a slow tempo, followed by a sustained low cello note that fades under Lydia's voice and does not return after the whistle.",
+  "references": [
+    {
+      "file": "characters/lydia_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "Lydia's face and hair for the sepia photograph"
+    },
+    {
+      "file": "characters/holmes_face.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes facial identity"
+    },
+    {
+      "file": "characters/holmes_body.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "Holmes costume and proportions"
+    },
+    {
+      "file": "characters/holmes_scarf.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "mandatory burgundy scarf, white collar, waistcoat"
+    },
+    {
+      "file": "environments/ref_lydia_bedroom_complete.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "complete room composition: desk, bed, vent, lighting"
+    }
+  ],
+  "startFrame": "旧照片占画面下半部，照片中莉迪亚的发辫与花斑织带可辨；Holmes 的戴手套手指在边缘。",
+  "endFrame": "Holmes 半身，视线看向画面右侧画外；背景通气孔在暗部；暖灯/冷窗光比保持。",
+  "subtitle": {
+    "text": "带子……不对……",
+    "start": 1.55,
+    "end": 5.5
+  },
+  "acceptance": [
+    "照片中人物与莉迪亚参考一致（赤褐发、深色眼睛、花斑织带）",
+    "Holmes 的面部与服装一致，手套不穿模",
+    "上摇平滑，从照片到面部不跳切",
+    "莉迪亚画外音时 Holmes 嘴唇完全闭合",
+    "中文遗言与字幕一致，不增加台词",
+    "银哨声方向模糊，不出现发声装置",
+    "无血腥、尸体或恐怖化死亡画面",
+    "照片为银盐/棕褐色，不是现代彩色照片"
+  ],
+  "history": [
+    {
+      "at": "2026-11-29T07:16:51.588Z",
+      "shotId": "SHOT_006",
+      "generation": 1,
+      "taskId": "468514608914980",
+      "file": "generation_001.mp4",
+      "estimatedUsd": 0.64,
+      "event": "generated"
+    },
+    {
+      "at": "2026-11-29T07:17:42.997Z",
+      "event": "selected",
+      "generation": 1,
+      "twoK": false,
+      "file": "selected.mp4"
+    },
+    {
+      "at": "2026-11-29T07:17:43.099Z",
+      "event": "status",
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "note": "gen001: sepia Lydia photo with patterned braid ribbon clear; scarf/costume consistent; lips closed during VO; room/vent readable"
+    }
+  ],
+  "updatedAt": "2026-11-29T07:17:43.099Z",
+  "review": {
+    "file": "generation_001.mp4",
+    "at": "2026-11-29T07:17:09.492Z",
+    "automaticPass": true
+  },
+  "selected": {
+    "generation": 1,
+    "twoK": false,
+    "source": "generation_001.mp4",
+    "file": "selected.mp4",
+    "at": "2026-11-29T07:17:42.997Z"
+  }
+}

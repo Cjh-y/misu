@@ -1,0 +1,121 @@
+{
+  "id": "SHOT_004",
+  "title": "绳与网",
+  "status": "APPROVED",
+  "mode": "ref2va",
+  "resolution": "768P",
+  "ratio": "16:9",
+  "duration": 6,
+  "generateAudio": true,
+  "style": "restrained 2D Japanese suspense anime film, hand-painted detail, soft cel shading, fine film grain, muted Victorian palette",
+  "subjectDefinitions": [
+    "<Picture 1> is the design reference for <Subject 1>, the false bell rope: a braided dark-red cord hanging from a round brass wall hook, with a long tassel at the bottom. The cord is low-saturation burgundy and slightly dusty. It has no bell-shaped brass fitting and is not connected to any bell mechanism.",
+    "<Picture 2> is the design reference for <Subject 2>, the ventilation grate: a rectangular aged-brass frame with four rivets, set into the wall, covered by an intact fine metal mesh. The mesh openings are much smaller than the braided cord.",
+    "<Picture 3> is the environment and lighting reference for <Subject 3>, the bedroom wall beside the bed: faded olive-green wallpaper with a muted damask pattern, dark wood wainscoting below, warm oil-lamp light from the right and cold blue window light from the far left."
+  ],
+  "summary": "[reference generation] The target video is a six-second 2D Japanese suspense anime macro close-up of <Subject 1> and <Subject 2> against <Subject 3>. A gloved hand lifts the tassel; the rope swings and settles while the focus pulls from the braided fibers to the intact vent mesh behind it. There is no dialogue.",
+  "retention": [
+    "<Subject 1> (appears in [Shot 1]): fully_preserved - the braided cord, round brass wall hook, long tassel and low-saturation burgundy color are retained; no bell-shaped fitting is added.",
+    "<Subject 2> (appears in [Shot 1]): fully_preserved - the brass frame, four rivets and fine intact mesh are retained.",
+    "<Subject 3> (appears in [Shot 1]): partially_preserved - the olive-green wallpaper, dark wainscoting and warm/cool light split are retained; the pixel-art surface is translated into a hand-painted anime background.",
+    "<Picture 1> (rope prop): fully_preserved - braid structure, wall hook and tassel shape are retained.",
+    "<Picture 2> (vent close-up): fully_preserved - mesh density and frame design are retained.",
+    "<Picture 3> (room/light): partially_preserved - wall color, material and lighting are retained, pixel texture is not."
+  ],
+  "detailedDescription": "The target video is in a restrained 2D Japanese suspense anime film style with hand-painted detail, soft cel shading, fine film grain, and a muted Victorian palette.\n\n[Shot 1] An extreme close-up begins on <Subject 1>, the false bell rope, hanging from a round brass wall hook against <Subject 3>, the faded olive-green wall beside the bed. The camera is nearly perpendicular to the wall, slightly below the rope, so the tassel fills the lower center of the frame and the braided cord runs up out of the top edge. The background is soft and out of focus: the warm glow of the bedside lamp on the right, the cold blue window light on the far left, and the dark rectangle of <Subject 2>, the ventilation grate, directly behind the rope.\n\nA hand in a dark brown leather glove enters from the right and gently cups the tassel from below. The fingers close with restraint, lift the tassel less than a hand's width, and hold. The braided cord swings once, its shadow sliding across the olive wallpaper, then settles. The camera holds a static shot. The focus pulls smoothly from the foreground fibers of the rope to <Subject 2> behind it: the aged-brass frame, the four rivets, and the intact fine metal mesh become sharp. The mesh openings are clearly much smaller than the braided cord; no gap or tear is visible. The gloved hand remains still, the tassel hanging from its fingers. In the final second, the fingers relax slightly and the tassel settles back toward its original position, but the focus stays on the mesh. There is no dialogue and no facial expression; the shot is carried by the hand's hesitation, the swing of the rope, and the clarity of the mesh. The same warm lamp and cold window light continue from the previous shot. The rope hangs from a plain round brass wall hook and must never move on its own or resemble a snake. The wall must stay faded olive-green, never red. No bell-shaped brass fitting, no torn mesh, no glowing effects, no extra fingers, no pixel-art rendering, and no text.",
+  "soundscape": "The braided fibers rasp softly against the glove. The brass ring gives a single faint metallic tick against the wall hook. A quiet indrawn breath is audible, and the ventilation grate emits a thin, low draft. Far away, a muffled metallic whistle sounds once through the wall, soft and directionless.",
+  "music": "A sustained low string drone at a very slow tempo, with no melody, fading almost to silence before the shot ends.",
+  "references": [
+    {
+      "file": "props/ref_fake_bell_rope.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "rope braid, brass wall hook and tassel; no bell fitting"
+    },
+    {
+      "file": "evidence/E08_vent_mesh_tight.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "tight vent frame and fine mesh, minimal wallpaper"
+    },
+    {
+      "file": "environments/ref_lydia_bedroom.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "olive-green wallpaper, wainscoting, warm/cool lighting"
+    }
+  ],
+  "startFrame": "深红流苏占前景中心，绳身向上出画；背景铁网虚焦。",
+  "endFrame": "流苏静止在画面下缘；铁网清晰，网孔可辨；戴手套的手仍托着绳。",
+  "acceptance": [
+    "绳是编织织物，不生成成蛇或触手",
+    "铁网完整、网孔细密，明显小于绳粗",
+    "焦点拉动平滑，不跳焦",
+    "手套与手指结构正常，无增生/融化",
+    "绳从圆形铜挂钩垂下，无钟形铜件、未连接拉铃机构",
+    "墙面为橄榄绿旧墙纸，不是红色；护墙板材质正确",
+    "无发光、魔法或恐怖特效",
+    "远处哨声方向模糊，不抢画面"
+  ],
+  "history": [
+    {
+      "at": "2026-11-29T06:44:19.602Z",
+      "shotId": "SHOT_004",
+      "event": "failed",
+      "attempt": 2,
+      "message": "MiniMax API HTTP 401: invalid api key (2049)"
+    },
+    {
+      "at": "2026-11-29T06:48:16.699Z",
+      "shotId": "SHOT_004",
+      "generation": 1,
+      "taskId": "468508345655814",
+      "file": "generation_001.mp4",
+      "estimatedUsd": 0.48,
+      "event": "generated"
+    },
+    {
+      "at": "2026-11-29T06:49:53.366Z",
+      "event": "status",
+      "from": "REVIEW",
+      "to": "REJECTED",
+      "note": "gen001: wallpaper too red vs olive room; rope has non-reference bell fitting"
+    },
+    {
+      "at": "2026-11-29T06:53:48.552Z",
+      "shotId": "SHOT_004",
+      "generation": 2,
+      "taskId": "468509258654308",
+      "file": "generation_002.mp4",
+      "estimatedUsd": 0.48,
+      "event": "generated"
+    },
+    {
+      "at": "2026-11-29T06:54:29.476Z",
+      "event": "selected",
+      "generation": 2,
+      "twoK": false,
+      "file": "selected.mp4"
+    },
+    {
+      "at": "2026-11-29T06:54:29.577Z",
+      "event": "status",
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "note": "gen002: olive wall, brass hook/braided rope/fine mesh correct, natural gloved hand; focus pull subtle"
+    }
+  ],
+  "updatedAt": "2026-11-29T06:54:29.577Z",
+  "review": {
+    "file": "generation_002.mp4",
+    "at": "2026-11-29T06:53:55.135Z",
+    "automaticPass": true
+  },
+  "selected": {
+    "generation": 2,
+    "twoK": false,
+    "source": "generation_002.mp4",
+    "file": "selected.mp4",
+    "at": "2026-11-29T06:54:29.476Z"
+  }
+}

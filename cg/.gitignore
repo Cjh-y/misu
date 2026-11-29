@@ -1,0 +1,7 @@
+tools/node_modules/
+tests/normalized/
+tests/cards/
+tests/*.mp4
+tests/*.png
+editing/normalized/
+editing/cards/

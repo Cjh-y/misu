@@ -1,0 +1,345 @@
+{
+  "repository": "https://github.com/Cjh-y/misu",
+  "ref": "origin/codex/rebuild",
+  "commit": "cbd97f155fbba041df1fe550a96f0ae2903e96b2",
+  "generatedAt": "2026-11-29T06:34:25.794Z",
+  "note": "Only public/assets/art PNGs from the remote commit are listed. Local working-tree experiments are excluded.",
+  "categories": {
+    "characters": 4,
+    "environments": 10,
+    "evidence": 1,
+    "props": 24,
+    "tilesets": 1,
+    "title": 1
+  },
+  "assets": [
+    {
+      "path": "public/assets/art/characters/portraits/cast-contact-sheet.png",
+      "category": "characters",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1353540,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/characters/sprites/holmes-phase16.png",
+      "category": "characters",
+      "width": 1247,
+      "height": 1261,
+      "bytes": 1104190,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/characters/sprites/holmes.png",
+      "category": "characters",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 687728,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/characters/sprites/watson.png",
+      "category": "characters",
+      "width": 1374,
+      "height": 1145,
+      "bytes": 861269,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/environments/rooms/221b-room-base.png",
+      "category": "environments",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1949540,
+      "rgba": false
+    },
+    {
+      "path": "public/assets/art/environments/rooms/layers/221b-door-leaf.png",
+      "category": "environments",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1669207,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/environments/rooms/layers/221b-southeast-entry-patch.png",
+      "category": "environments",
+      "width": 332,
+      "height": 164,
+      "bytes": 70450,
+      "rgba": false
+    },
+    {
+      "path": "public/assets/art/environments/rooms/layers/lydia-bedroom-door-leaf.png",
+      "category": "environments",
+      "width": 105,
+      "height": 280,
+      "bytes": 45733,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/environments/rooms/layers/lydia-bedroom-door-underlay.png",
+      "category": "environments",
+      "width": 105,
+      "height": 280,
+      "bytes": 35910,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/environments/rooms/layers/manor-corridor-door-leaf.png",
+      "category": "environments",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1790051,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/environments/rooms/layers/manor-corridor-lydia-threshold.png",
+      "category": "environments",
+      "width": 1060,
+      "height": 417,
+      "bytes": 855590,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/environments/rooms/lydia-bedroom-phase16.png",
+      "category": "environments",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1871164,
+      "rgba": false
+    },
+    {
+      "path": "public/assets/art/environments/rooms/lydia-bedroom-room-base.png",
+      "category": "environments",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1725203,
+      "rgba": false
+    },
+    {
+      "path": "public/assets/art/environments/rooms/manor-corridor-room-base.png",
+      "category": "environments",
+      "width": 1881,
+      "height": 836,
+      "bytes": 1752273,
+      "rgba": false
+    },
+    {
+      "path": "public/assets/art/evidence/evidence-triptych.png",
+      "category": "evidence",
+      "width": 1942,
+      "height": 809,
+      "bytes": 1931038,
+      "rgba": false
+    },
+    {
+      "path": "public/assets/art/props/221b-final-furniture.png",
+      "category": "props",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2141715,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/baker-rain-window.png",
+      "category": "props",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1145325,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/baker221b-props.png",
+      "category": "props",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2641183,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/fake-bell-rope.png",
+      "category": "props",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1147922,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-bedroom-props.png",
+      "category": "props",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2480862,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-washstand.png",
+      "category": "props",
+      "width": 746,
+      "height": 1008,
+      "bytes": 1228176,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/bed.png",
+      "category": "props",
+      "width": 375,
+      "height": 525,
+      "bytes": 333927,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/bed.png",
+      "category": "props",
+      "width": 718,
+      "height": 1295,
+      "bytes": 1394805,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/chair.png",
+      "category": "props",
+      "width": 822,
+      "height": 929,
+      "bytes": 930267,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/desk.png",
+      "category": "props",
+      "width": 1016,
+      "height": 847,
+      "bytes": 1178684,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/mirror.png",
+      "category": "props",
+      "width": 402,
+      "height": 981,
+      "bytes": 512314,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/nightstand.png",
+      "category": "props",
+      "width": 481,
+      "height": 902,
+      "bytes": 566529,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/safe.png",
+      "category": "props",
+      "width": 787,
+      "height": 1107,
+      "bytes": 1291229,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/wardrobe.png",
+      "category": "props",
+      "width": 784,
+      "height": 1343,
+      "bytes": 1287671,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/camera-locked/washstand.png",
+      "category": "props",
+      "width": 851,
+      "height": 1231,
+      "bytes": 1446822,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/chair.png",
+      "category": "props",
+      "width": 185,
+      "height": 320,
+      "bytes": 94600,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/desk.png",
+      "category": "props",
+      "width": 361,
+      "height": 279,
+      "bytes": 146840,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/mirror.png",
+      "category": "props",
+      "width": 194,
+      "height": 475,
+      "bytes": 141218,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/nightstand.png",
+      "category": "props",
+      "width": 175,
+      "height": 420,
+      "bytes": 101096,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/rug.png",
+      "category": "props",
+      "width": 613,
+      "height": 297,
+      "bytes": 422257,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/safe.png",
+      "category": "props",
+      "width": 212,
+      "height": 219,
+      "bytes": 84881,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/vent.png",
+      "category": "props",
+      "width": 191,
+      "height": 165,
+      "bytes": 63736,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/lydia-world/wardrobe.png",
+      "category": "props",
+      "width": 262,
+      "height": 471,
+      "bytes": 196423,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/props/manor-corridor-decor.png",
+      "category": "props",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2182312,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/tilesets/victorian-interior-tiles.png",
+      "category": "tilesets",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2320502,
+      "rgba": true
+    },
+    {
+      "path": "public/assets/art/title/london-rain.png",
+      "category": "title",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2262496,
+      "rgba": false
+    }
+  ]
+}

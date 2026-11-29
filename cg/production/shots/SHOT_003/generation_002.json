@@ -1,0 +1,95 @@
+{
+  "shotId": "SHOT_003",
+  "generation": 2,
+  "model": "MiniMax-H3",
+  "taskId": "468513141174833",
+  "startedAt": "2026-11-29T07:06:12.308Z",
+  "finishedAt": "2026-11-29T07:10:00.723Z",
+  "request": {
+    "resolution": "768P",
+    "duration": 7,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "mode": "ref2va",
+    "references": [
+      {
+        "picture": 1,
+        "file": "environments/ref_lydia_bedroom.png",
+        "role": "reference_image",
+        "purpose": "room layout, furniture positions, light direction"
+      },
+      {
+        "picture": 2,
+        "file": "characters/holmes_body.png",
+        "role": "reference_image",
+        "purpose": "Holmes costume and proportions"
+      },
+      {
+        "picture": 3,
+        "file": "characters/holmes_face.png",
+        "role": "reference_image",
+        "purpose": "Holmes facial identity"
+      },
+      {
+        "picture": 4,
+        "file": "characters/holmes_scarf.png",
+        "role": "reference_image",
+        "purpose": "mandatory burgundy scarf, white collar, waistcoat, gold chain"
+      },
+      {
+        "picture": 5,
+        "file": "characters/watson_face.png",
+        "role": "reference_image",
+        "purpose": "Watson facial identity; background at door"
+      },
+      {
+        "picture": 6,
+        "file": "evidence/E08_vent_mesh_tight.png",
+        "role": "reference_image",
+        "purpose": "tight vent frame and fine mesh"
+      },
+      {
+        "picture": 7,
+        "file": "props/ref_fake_bell_rope.png",
+        "role": "reference_image",
+        "purpose": "braided rope, wall hook, tassel"
+      }
+    ],
+    "promptLength": 6190
+  },
+  "response": {
+    "task_id": "468513141174833"
+  },
+  "task": {
+    "id": "468513141174833",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1795935977,
+    "updated_at": 1795936199,
+    "content": {
+      "url": "https://algeng-video-infer.oss-cn-shanghai.aliyuncs.com/inference_output%2Frollout%2F2026-11-29%2F4e4f947e-7f1e-4cbd-b84c-2c62900a9644%2Foutput_aigc.mp4?Expires=1796022600&OSSAccessKeyId=LTAI5tA8yjKg7HvBRDpzZ8Nk&Signature=sSSsNohSHWLq27Lnzym0CtSXAhg%3D"
+    },
+    "resolution": "768P",
+    "duration": 7,
+    "usage": {
+      "total_seconds": 7,
+      "input_seconds": 0,
+      "output_seconds": 7,
+      "input_image_count": 7,
+      "total_tokens": 318983,
+      "prompt_tokens": 91140,
+      "completion_tokens": 227843
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  },
+  "output": "generation_002.mp4",
+  "cost": {
+    "outputSeconds": 7,
+    "rateUsdPerSecond": 0.08,
+    "outputUsd": 0.56,
+    "extraImageUsd": 0.08,
+    "estimatedTotalUsd": 0.64,
+    "note": "Estimate from MiniMax public pricing; the platform invoice is authoritative."
+  }
+}

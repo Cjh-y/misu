@@ -1,0 +1,35 @@
+{
+  "shotId": "SHOT_004",
+  "mode": "ref2va",
+  "referenceImageLimit": 9,
+  "count": 3,
+  "references": [
+    {
+      "picture": 1,
+      "label": "<Picture 1>",
+      "file": "props/ref_fake_bell_rope.png",
+      "resolved": "cg/assets/references/props/ref_fake_bell_rope.png",
+      "role": "reference_image",
+      "subject": "<Subject 1>",
+      "purpose": "rope braid, brass wall hook and tassel; no bell fitting"
+    },
+    {
+      "picture": 2,
+      "label": "<Picture 2>",
+      "file": "evidence/E08_vent_mesh_tight.png",
+      "resolved": "cg/assets/references/evidence/E08_vent_mesh_tight.png",
+      "role": "reference_image",
+      "subject": "<Subject 2>",
+      "purpose": "tight vent frame and fine mesh, minimal wallpaper"
+    },
+    {
+      "picture": 3,
+      "label": "<Picture 3>",
+      "file": "environments/ref_lydia_bedroom.png",
+      "resolved": "cg/assets/references/environments/ref_lydia_bedroom.png",
+      "role": "reference_image",
+      "subject": "<Subject 3>",
+      "purpose": "olive-green wallpaper, wainscoting, warm/cool lighting"
+    }
+  ]
+}

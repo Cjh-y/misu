@@ -1,0 +1,11 @@
+{"at":"2026-11-29T06:44:01.244Z","shotId":"SHOT_004","event":"failed","attempt":1,"message":"MiniMax API HTTP 401: invalid api key (2049)"}
+{"at":"2026-11-29T06:44:19.602Z","shotId":"SHOT_004","event":"failed","attempt":2,"message":"MiniMax API HTTP 401: invalid api key (2049)"}
+{"at":"2026-11-29T06:48:16.699Z","shotId":"SHOT_004","generation":1,"taskId":"468508345655814","file":"generation_001.mp4","estimatedUsd":0.48}
+{"at":"2026-11-29T06:53:48.552Z","shotId":"SHOT_004","generation":2,"taskId":"468509258654308","file":"generation_002.mp4","estimatedUsd":0.48}
+{"at":"2026-11-29T06:58:17.088Z","shotId":"SHOT_001","generation":1,"taskId":"468510221701726","file":"generation_001.mp4","estimatedUsd":0.6}
+{"at":"2026-11-29T07:03:13.472Z","shotId":"SHOT_002","generation":1,"taskId":"468511370187373","file":"generation_001.mp4","estimatedUsd":0.56}
+{"at":"2026-11-29T07:03:29.855Z","shotId":"SHOT_003","generation":1,"taskId":"468511274730030","file":"generation_001.mp4","estimatedUsd":0.6}
+{"at":"2026-11-29T07:09:16.383Z","shotId":"SHOT_005","generation":1,"taskId":"468513243546130","file":"generation_001.mp4","estimatedUsd":0.56}
+{"at":"2026-11-29T07:10:00.724Z","shotId":"SHOT_003","generation":2,"taskId":"468513141174833","file":"generation_002.mp4","estimatedUsd":0.64}
+{"at":"2026-11-29T07:16:27.964Z","shotId":"SHOT_003","generation":3,"taskId":"468514930823684","file":"generation_003.mp4","estimatedUsd":0.68}
+{"at":"2026-11-29T07:16:51.588Z","shotId":"SHOT_006","generation":1,"taskId":"468514608914980","file":"generation_001.mp4","estimatedUsd":0.64}
