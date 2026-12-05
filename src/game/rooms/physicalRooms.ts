@@ -41,7 +41,7 @@ const lydia:PhysicalRoomDefinition={
   walls:[],props:[],
   surfaces:[{id:'bed-rug',surface:'RUG',x:214,y:113,width:118,height:72}],
   lights:[{id:'bedside-lamp',kind:'warm',x:228,y:70,radius:128,intensity:.88},{id:'window',kind:'cool',x:154,y:42,radius:150,intensity:.22}],
-  doors:[{id:'bedroom-entry',x:39,y:216,width:12,height:68,depthY:250,interactionRange:48,leafAsset:'lydiaDoorLeaf',leaf:{x:106/3.2,y:548/3.2,width:105/3.2,height:280/3.2,originX:6/105,originY:8/280,closedRotation:0,openRotation:.92},initialState:'open'}],
+  doors:[{id:'bedroom-entry',x:39,y:216,width:12,height:68,depthY:250,interactionRange:48,leafAsset:'lydiaDoorLeaf',leaf:{x:106/3.2,y:548/3.2,width:105/3.2,height:280/3.2,originX:6/105,originY:8/280,closedRotation:0,openRotation:0},initialState:'open'}],
   exits:[rect('manor-hall-exit',39,216,12,68,250)],
   // Lydia furniture is rendered exclusively from LYDIA_SCENE_GRAPH. No full-object
   // background props or per-furniture crop masks are registered in this room definition.

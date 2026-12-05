@@ -280,7 +280,9 @@ export class WorldScene extends Phaser.Scene {
       .setDisplaySize(config.width,config.height).setOrigin(config.originX??.5,config.originY??.5)
       .setRotation(this.doorStates.get(definition.id)==='closed'?config.closedRotation:config.openRotation)
       .setDepth(definition.depthY).setName(`dynamic:${definition.id}`);
-    if(definition.leafAsset==='bakerDoorLeaf'&&this.doorStates.get(definition.id)==='open')leaf.scaleX*=.22;
+    // Both entry doors read as open by contracting around their hinge. Rotating
+    // the upright leaf swings it through the wall or the actor in the doorway.
+    if((definition.leafAsset==='bakerDoorLeaf'||definition.leafAsset==='lydiaDoorLeaf')&&this.doorStates.get(definition.id)==='open')leaf.scaleX*=.22;
     return leaf;
   }
   private toggleNearbyDoor(requestedId?:string){
@@ -304,7 +306,8 @@ export class WorldScene extends Phaser.Scene {
     this.doorStates.set(door.id,closing?'closing':'opening');this.doorAnimating.add(door.id);
     (collider.body as Phaser.Physics.Arcade.StaticBody).enable=closing;
     window.dispatchEvent(new CustomEvent('misu:door-state',{detail:{scene:this.current,doorId:door.id,state:closing?'closing':'opening'}}));
-    const motion=door.leafAsset==='bakerDoorLeaf'?{scaleX:(closing?1:.22)*config.width/leaf.frame.width}:{rotation:closing?config.closedRotation:config.openRotation};
+    const hinged=door.leafAsset==='bakerDoorLeaf'||door.leafAsset==='lydiaDoorLeaf';
+    const motion=hinged?{scaleX:(closing?1:.22)*config.width/leaf.frame.width}:{rotation:closing?config.closedRotation:config.openRotation};
     this.tweens.add({targets:leaf,...motion,duration:260,ease:'Sine.easeInOut',onComplete:()=>{
       const state=closing?'closed':'open';this.doorStates.set(door.id,state);this.doorAnimating.delete(door.id);
       (collider.body as Phaser.Physics.Arcade.StaticBody).enable=closing;
