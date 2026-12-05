@@ -100,7 +100,7 @@ test('Title → New Game → 221B playable opening → Watson → investigation 
   await expect(page.locator('.evidence-reveal h2')).toContainText('房门与窗锁');
   await page.locator('.evidence-reveal .close').click();
   await page.getByRole('button',{name:/案件笔记/}).click();
-  await expect(page.locator('.evidence-card')).toHaveCount(3);
+  await expect(page.locator('.evidence-card')).toHaveCount(4);
 });
 
 test('mobile Continue preserves the opening and Watson touch interaction',async({page})=>{
